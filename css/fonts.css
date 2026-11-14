@@ -1,0 +1,5 @@
+/* Шрифт Corbel: файлы лежат рядом с index.html */
+@font-face { font-family: "Corbel"; src: url("../fonts/corbel.ttf")  format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Corbel"; src: url("../fonts/corbelb.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Corbel"; src: url("../fonts/corbeli.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Corbel"; src: url("../fonts/corbelz.ttf") format("truetype"); font-weight: 700; font-style: italic; font-display: swap; }

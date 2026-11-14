@@ -1,0 +1,46 @@
+:root {
+  --bg: #0e1013;
+  --surface: #f7faf3;
+  --surface2: #e6f0dd;
+  --sage: #d3e5c5;
+  --line: rgba(52, 84, 38, .14);
+  --text: #243a1b;
+  --hint: #688060;
+  --deep: #4b7335;
+  --on: #f3f6ef;
+  --on-hint: #c3cdb9;
+  --accent: #e0647c;
+  --accent-ink: #ffffff;
+  --red: #d4574f;
+  --yellow: #d9a23a;
+  --green: #4fa774;
+  --shadow: 0 8px 22px rgba(6, 16, 4, .22);
+  --sans: "Corbel", "Segoe UI", -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); }
+body {
+  margin: 0; padding: 20px 16px 110px; min-height: 100vh;
+  font-family: var(--sans); font-size: 16px; line-height: 1.4; color: var(--on);
+  font-variant-numeric: lining-nums;
+  background: transparent;
+}
+button { font-family: var(--sans); }
+
+/* Фон */
+#bg { position: fixed; inset: 0; z-index: 0; background: linear-gradient(160deg, #171a20, #0b0c0f); background-size: cover; background-position: center; }
+#bg.has-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(8, 9, 11, .45), rgba(8, 9, 11, .65)); }
+#app { position: relative; z-index: 1; animation: fade .25s ease both; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Внутренние экраны: светлая страница */
+#bg { transition: opacity .3s ease; }
+body.inner #bg { opacity: 0; }
+body.inner {
+  background: linear-gradient(180deg, #e0eed5, #cde0bd) fixed;
+  --on: #243a1b; --on-hint: #5f7855;
+  --shadow: 0 6px 16px rgba(60, 90, 40, .15);
+}
+body.inner .section-title::after { background: rgba(36, 58, 27, .16); }
+body.inner .card:active { background: #eef5e6; }
+body.inner .page-title { letter-spacing: -.01em; }

@@ -1,0 +1,25 @@
+/* Выбор фона */
+.swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.swatch { aspect-ratio: 1; border-radius: 14px; border: 2.5px solid transparent; color: #fff; font-size: 11px; display: flex; align-items: flex-end; justify-content: center; padding: 6px 2px; }
+.swatch.sel { border-color: var(--accent); }
+.swatch.photo-sw { background-size: cover; background-position: center; }
+
+/* PIN */
+.pin-wrap { text-align: center; padding-top: 10px; }
+.pin-wrap .lock { color: var(--on); display: grid; place-items: center; }
+.pin-wrap .lock svg { width: 34px; height: 34px; }
+.pin-dots { display: flex; justify-content: center; gap: 16px; margin: 18px 0 26px; }
+.pin-dots span { width: 14px; height: 14px; border-radius: 50%; border: 1.8px solid var(--on); }
+.pin-dots span.on { background: var(--on); }
+.pin-dots.shake { animation: shake .4s; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 290px; margin: 0 auto; }
+.key { height: 60px; border-radius: 20px; border: 0; background: var(--surface); color: var(--text); font-size: 23px; box-shadow: var(--shadow); }
+.key:active { background: var(--sage); }
+.key.empty { visibility: hidden; }
+
+/* Приветствие */
+.welcome { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px; background: linear-gradient(160deg, #1d2a1c, #0b100a); color: var(--on); animation: fade .5s ease; }
+.welcome h1 { font-size: 36px; line-height: 1.15; margin: 0 0 12px; }
+.welcome p { font-size: 19px; line-height: 1.5; margin: 0 0 36px; color: var(--on-hint); font-style: italic; max-width: 320px; }
+.welcome .btn { padding: 16px 40px; font-size: 16px; border-radius: 20px; }
