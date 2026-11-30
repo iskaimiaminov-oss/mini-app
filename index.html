@@ -13,51 +13,39 @@
     @font-face { font-family: "Corbel"; src: url("corbelz.ttf") format("truetype"); font-weight: 700; font-style: italic; font-display: swap; }
 
     :root {
-      --bg: #0e1013;
-      --surface: #f7faf3;
-      --surface2: #e6f0dd;
-      --sage: #d3e5c5;
-      --line: rgba(52, 84, 38, .14);
-      --text: #243a1b;
-      --hint: #688060;
-      --deep: #4b7335;
-      --on: #f3f6ef;
-      --on-hint: #c3cdb9;
-      --accent: #e0647c;
+      --bg: #f2f1ee;
+      --surface: #ffffff;
+      --surface2: #f2f1ee;
+      --sage: #f0efeb;
+      --line: rgba(20, 20, 22, .08);
+      --text: #141416;
+      --hint: #8b8a90;
+      --deep: #141416;
+      --on: #141416;
+      --on-hint: #8b8a90;
+      --ink: #141416;
+      --accent: #e5566e;
+      --accent-soft: #fde9ec;
       --accent-ink: #ffffff;
       --red: #d4574f;
       --yellow: #d9a23a;
       --green: #4fa774;
-      --shadow: 0 8px 22px rgba(6, 16, 4, .22);
+      --shadow: 0 1px 2px rgba(20, 20, 22, .04);
       --sans: "Corbel", "Segoe UI", -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --ease: cubic-bezier(.3, .9, .3, 1.05);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html { background: var(--bg); }
     body {
-      margin: 0; padding: 20px 16px 110px; min-height: 100vh;
-      font-family: var(--sans); font-size: 16px; line-height: 1.4; color: var(--on);
-      font-variant-numeric: lining-nums;
-      background: transparent;
+      margin: 0; padding: 18px 16px calc(120px + env(safe-area-inset-bottom)); min-height: 100vh;
+      font-family: var(--sans); font-size: 16px; line-height: 1.4; color: var(--text);
+      font-variant-numeric: lining-nums; background: var(--bg);
+      -webkit-user-select: none; user-select: none;
     }
-    button { font-family: var(--sans); }
-
-    /* Фон */
-    #bg { position: fixed; inset: 0; z-index: 0; background: linear-gradient(160deg, #171a20, #0b0c0f); background-size: cover; background-position: center; }
-    #bg.has-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(8, 9, 11, .45), rgba(8, 9, 11, .65)); }
-    #app { position: relative; z-index: 1; animation: fade .25s ease both; }
+    input, textarea { -webkit-user-select: text; user-select: text; }
+    button { font-family: var(--sans); cursor: pointer; }
+    #app { position: relative; z-index: 1; animation: fade .28s ease both; }
     @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-
-    /* Внутренние экраны: светлая страница */
-    #bg { transition: opacity .3s ease; }
-    body.inner #bg { opacity: 0; }
-    body.inner {
-      background: linear-gradient(180deg, #e0eed5, #cde0bd) fixed;
-      --on: #243a1b; --on-hint: #5f7855;
-      --shadow: 0 6px 16px rgba(60, 90, 40, .15);
-    }
-    body.inner .section-title::after { background: rgba(36, 58, 27, .16); }
-    body.inner .card:active { background: #eef5e6; }
-    body.inner .page-title { letter-spacing: -.01em; }
 
     /* Эффекты */
     .fx { position: fixed; z-index: 40; pointer-events: none; opacity: 0; will-change: transform, opacity; animation: floatUp var(--d, 1.8s) ease-out forwards; }
@@ -70,129 +58,129 @@
     @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
     .reason-card.pop { animation: pop .4s cubic-bezier(.2, .8, .2, 1); }
     .reason-card.pop .reason-text { animation: fade .5s ease .08s both; }
-    @media (prefers-reduced-motion: reduce) { .fx { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .fx { display: none; } #app { animation: none; } }
 
-    /* Верхняя строка */
-    .topbar { display: flex; align-items: center; justify-content: flex-end; margin-bottom: 10px; min-height: 40px; }
+    /* Верхняя строка главной */
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0 16px; }
+    .hello { font-size: 15px; color: var(--hint); line-height: 1.2; }
+    .hello b { display: block; font-size: 26px; color: var(--text); margin-top: 2px; }
     .topactions { display: flex; gap: 8px; align-items: center; }
-    .sync { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--on-hint); background: transparent; border: 0; padding: 6px 4px; }
+    .sync { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--hint); background: transparent; border: 0; padding: 6px 2px; }
     .sync .sd { width: 7px; height: 7px; border-radius: 50%; }
-    .iconbtn { width: 40px; height: 40px; border-radius: 14px; border: 0; background: var(--surface); color: var(--text); display: grid; place-items: center; padding: 0; box-shadow: var(--shadow); }
+    .iconbtn { width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--surface); color: var(--text); display: grid; place-items: center; padding: 0; }
+    .iconbtn:active { background: #e8e7e3; }
     .iconbtn svg { width: 19px; height: 19px; }
-    .backlink { display: inline-flex; align-items: center; gap: 4px; color: var(--on-hint); background: none; border: 0; font-size: 14px; padding: 4px 0 12px; }
+    .backlink { display: inline-flex; align-items: center; gap: 4px; color: var(--hint); background: none; border: 0; font-size: 14px; padding: 4px 0 12px; }
 
     h1, h2 { margin: 0; font-weight: 700; }
-    h1.lead { font-size: 22px; line-height: 1.38; font-weight: 400; margin: 6px 0 22px; color: var(--on); }
-    .page-title { font-size: 28px; line-height: 1.2; margin: 2px 0 6px; color: var(--on); }
-    .sub { color: var(--on-hint); font-size: 14px; margin-bottom: 18px; line-height: 1.45; }
-    .sheet .sub { color: var(--hint); }
+    .page-title { font-size: 28px; line-height: 1.15; margin: 2px 0 6px; color: var(--text); letter-spacing: -.01em; }
+    .tab-title { font-size: 32px; line-height: 1.1; margin: 10px 0 18px; letter-spacing: -.015em; }
+    .sub { color: var(--hint); font-size: 14px; margin-bottom: 18px; line-height: 1.45; }
 
-    /* Счётчик */
-    .together { padding: 22px 20px; margin-bottom: 20px; border-radius: 26px; background: linear-gradient(150deg, #f8fbf4, #d9e9cc); color: var(--text); box-shadow: var(--shadow); }
-    .together .lbl { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--hint); font-weight: 700; }
-    .together .bignum { margin: 8px 0 4px; display: flex; align-items: baseline; }
-    .together .num { font-size: 60px; line-height: 1; font-weight: 700; letter-spacing: -.02em; }
-    .together .unit { font-size: 19px; color: var(--accent); margin-left: 10px; font-weight: 700; }
-    .together .ymd { color: var(--hint); font-size: 15px; }
-    .together .next { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--hint); }
+    /* Счётчик «Мы вместе» */
+    .together { position: relative; overflow: hidden; padding: 20px; margin-bottom: 8px; border-radius: 28px; background: #17171a; background-size: cover; background-position: center; color: #fff; }
+    .together.has-photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 10, 12, .25), rgba(10, 10, 12, .7)); }
+    .together > * { position: relative; }
+    .together .lbl { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .55); font-weight: 700; }
+    .together .bignum { margin: 26px 0 4px; display: flex; align-items: baseline; }
+    .together .num { font-size: 64px; line-height: 1; font-weight: 700; letter-spacing: -.02em; }
+    .together .unit { font-size: 18px; color: var(--accent); margin-left: 8px; font-weight: 700; }
+    .together .ymd { color: rgba(255, 255, 255, .62); font-size: 14px; }
+    .together .next { position: absolute; right: 16px; top: 16px; font-size: 12px; background: rgba(255, 255, 255, .12); padding: 6px 11px; border-radius: 20px; color: rgba(255, 255, 255, .85); }
 
-    /* Приглашение */
-    .invite { padding: 16px 18px; margin-bottom: 20px; border-radius: 22px; background: var(--surface); color: var(--text); border-left: 5px solid var(--accent); box-shadow: var(--shadow); }
-    .invite .lbl { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+    /* Приглашение / предупреждение */
+    .invite { padding: 16px 18px; margin-bottom: 14px; border-radius: 22px; background: var(--surface); color: var(--text); border-left: 4px solid var(--accent); }
+    .invite .lbl { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
     .invite .name { font-weight: 700; font-size: 17px; margin: 6px 0 4px; }
 
     /* Поиск */
-    .search { position: relative; margin: 0 0 18px; }
+    .search { position: relative; margin: 0 0 16px; }
     .search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 19px; height: 19px; color: var(--hint); pointer-events: none; }
-    .search input { padding: 15px 44px 15px 44px; border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); border: 0; }
-    .search input:focus { background: #fff; }
+    .search input { padding: 15px 44px 15px 44px; border-radius: 18px; background: var(--surface); border: 0; }
     .search input::-webkit-search-cancel-button, .search input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
     .search .clear { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; color: var(--hint); font-size: 22px; line-height: 1; display: none; }
     .search.has .clear { display: block; }
 
-    /* Плитки главного экрана */
-    .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 6px; }
-    .tiles.three { grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .tile { display: flex; flex-direction: column; gap: 12px; text-align: left; min-height: 140px; padding: 16px 15px 14px; border: 0; border-radius: 26px; background: var(--surface); color: var(--text); box-shadow: var(--shadow); cursor: pointer; animation: rise .35s ease both; transition: transform .12s ease; }
-    .tile:active { transform: scale(.97); }
-    .tile.sage { background: var(--sage); }
-    .tile .ico { background: var(--sage); color: var(--deep); border: 0; }
-    .tile.sage .ico { background: rgba(255, 255, 255, .72); }
-    .tile .name { font-weight: 700; font-size: 16px; line-height: 1.25; word-break: break-word; }
-    .tile .meta { margin-top: auto; font-size: 12.5px; color: var(--hint); line-height: 1.3; }
-    .tiles.three .tile { min-height: 118px; padding: 14px 12px 12px; border-radius: 22px; gap: 10px; }
-    .tiles.three .tile .name { font-size: 14px; }
-    .tiles.three .tile .meta { font-size: 11.5px; }
-
-    /* Карточки */
+    /* Карточки и строки */
     .card {
       display: flex; align-items: center; gap: 14px;
       background: var(--surface); color: var(--text);
-      border-radius: 22px; padding: 14px 16px; margin-bottom: 10px; cursor: pointer;
-      box-shadow: var(--shadow);
-      transition: background .15s ease, opacity .2s;
-      animation: rise .35s ease both;
+      border-radius: 20px; padding: 14px 16px; margin-bottom: 8px; cursor: pointer;
+      transition: background .15s ease, opacity .2s, transform .12s ease;
+      animation: rise .32s ease both;
     }
-    .card:active { background: var(--surface2); }
-    .card.used { opacity: .55; }
+    .card:active { background: #f7f6f3; transform: scale(.99); }
+    .card.used { opacity: .5; }
+    #app.still .card, #app.still .group, #app.still .tcard, #app.still .love-hero, #app.still .miss { animation: none; }
     @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-    .ico { width: 44px; height: 44px; border-radius: 15px; flex: none; display: grid; place-items: center; background: var(--sage); border: 0; color: var(--deep); }
-    .ico.sm { width: 38px; height: 38px; border-radius: 13px; }
-    .ico.on { background: var(--accent); color: #fff; }
-    .ico svg { width: 22px; height: 22px; }
+    .group { background: var(--surface); border-radius: 22px; overflow: hidden; margin-bottom: 8px; animation: rise .32s ease both; }
+    .group .card { border-radius: 0; margin: 0; animation: none; background: transparent; }
+    .group .card + .card { border-top: 1px solid var(--line); }
+    .ico { width: 42px; height: 42px; border-radius: 14px; flex: none; display: grid; place-items: center; background: var(--sage); border: 0; color: var(--text); }
+    .ico.sm { width: 36px; height: 36px; border-radius: 12px; }
+    .ico.on { background: var(--ink); color: #fff; }
+    .ico svg { width: 20px; height: 20px; }
     .ico.sm svg { width: 18px; height: 18px; }
     .card .body { flex: 1; min-width: 0; }
     .card .name { font-weight: 700; font-size: 16px; line-height: 1.3; word-break: break-word; }
-    .card .meta { color: var(--hint); font-size: 13px; margin-top: 3px; }
-    .card .arrow { color: var(--hint); display: grid; place-items: center; }
+    .card .meta { color: var(--hint); font-size: 13px; margin-top: 2px; }
+    .card .arrow { color: #c3c2c6; display: grid; place-items: center; }
     .card .arrow svg { width: 18px; height: 18px; }
     .note { color: var(--hint); font-size: 14px; margin-top: 6px; white-space: pre-wrap; word-break: break-word; line-height: 1.5; }
-    .empty { color: var(--on-hint); text-align: center; padding: 34px 10px; line-height: 1.5; }
+    .empty { color: var(--hint); text-align: center; padding: 30px 10px; line-height: 1.5; }
 
     /* Кнопки */
     .fab {
       position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom));
       padding: 16px; font-size: 17px; font-weight: 700; border: 0; border-radius: 20px;
-      color: var(--accent-ink); background: var(--accent); z-index: 5;
-      box-shadow: 0 10px 24px rgba(224, 100, 124, .38);
+      color: #fff; background: var(--ink); z-index: 5;
+      box-shadow: 0 10px 24px rgba(20, 20, 22, .25);
+      animation: fade .3s ease both;
     }
     .fab:active { opacity: .9; }
-    .btn { padding: 13px 16px; font-size: 15px; font-weight: 700; border: 0; border-radius: 16px; color: var(--accent-ink); background: var(--accent); }
-    .btn:active { opacity: .88; }
-    .btn.ghost { background: var(--sage); color: var(--text); }
+    .btn { padding: 13px 16px; font-size: 15px; font-weight: 700; border: 0; border-radius: 16px; color: #fff; background: var(--ink); transition: transform .12s ease, opacity .12s; }
+    .btn:active { transform: scale(.98); opacity: .9; }
+    .btn.accent { background: var(--accent); }
+    .btn.ghost { background: var(--surface2); color: var(--text); }
+    .btn.line { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line); }
     .btn.danger { background: #c2433c; color: #fff; }
     .btn.small { padding: 9px 13px; font-size: 13px; border-radius: 12px; white-space: nowrap; }
     .btn.wide { width: 100%; }
     .row { display: flex; gap: 10px; margin-bottom: 8px; }
     .row .btn { flex: 1; }
-    .section-title { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--on-hint); font-weight: 700; margin: 26px 0 12px; display: flex; align-items: center; gap: 10px; }
-    .section-title::after { content: ""; flex: 1; height: 1px; background: rgba(255, 255, 255, .2); }
-    .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 10px; background: rgba(224, 100, 124, .14); color: #c24a63; margin-top: 6px; }
-    .linkbtn { background: none; border: 0; color: var(--on-hint); font-size: 13px; text-decoration: underline; padding: 10px; width: 100%; }
-    .sheet .linkbtn { color: var(--hint); }
+    .section-title { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--hint); font-weight: 700; margin: 24px 4px 10px; }
+    .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 10px; background: var(--accent-soft); color: #c43c55; margin-top: 6px; }
+    .badge.grey { background: var(--surface2); color: var(--hint); }
+    .linkbtn { background: none; border: 0; color: var(--hint); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; padding: 10px; width: 100%; }
 
-    /* Цветовые метки */
-    .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
-    .dot.red { background: var(--red); }
-    .dot.yellow { background: var(--yellow); }
-    .dot.green { background: var(--green); }
-    .legend { display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--hint); background: var(--surface); border-radius: 18px; padding: 12px 14px; margin-bottom: 16px; box-shadow: var(--shadow); }
-    .legend div { display: flex; align-items: center; gap: 10px; }
-    .chips { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 16px; padding-bottom: 2px; scrollbar-width: none; }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip { flex: none; padding: 9px 15px; border-radius: 14px; border: 0; background: var(--surface); color: var(--text); font-size: 14px; }
-    .chip.active { background: var(--deep); color: #fff; font-weight: 700; }
+    /* Переключатель (сегменты) */
+    .seg { position: relative; display: flex; background: #e6e5e1; border-radius: 16px; padding: 4px; margin-bottom: 16px; }
+    .seg button { flex: 1; position: relative; z-index: 1; border: 0; background: none; padding: 10px 6px; font-size: 15px; font-weight: 700; color: var(--hint); border-radius: 12px; transition: color .25s; }
+    .seg button.on { color: var(--text); }
+    .seg .knob { position: absolute; z-index: 0; top: 4px; bottom: 4px; border-radius: 12px; background: var(--surface); box-shadow: 0 1px 3px rgba(0, 0, 0, .08); transition: left .32s var(--ease), width .32s var(--ease); }
 
     /* Галочка */
-    .check { width: 28px; height: 28px; border-radius: 50%; flex: none; display: grid; place-items: center; border: 1.8px solid var(--hint); color: #fff; background: transparent; padding: 0; }
-    .check.on { background: var(--accent); border-color: var(--accent); }
+    .check { width: 28px; height: 28px; border-radius: 50%; flex: none; display: grid; place-items: center; border: 1.8px solid #c9c8cc; color: #fff; background: transparent; padding: 0; }
+    .check.on { background: var(--ink); border-color: var(--ink); }
     .check svg { width: 16px; height: 16px; }
-    .strike { text-decoration: line-through; opacity: .6; }
+    .strike { text-decoration: line-through; opacity: .55; }
 
     /* Причины */
-    .reason-card { margin: 4px 0 14px; padding: 24px 20px; border-radius: 26px; min-height: 150px; background: var(--surface); color: var(--text); box-shadow: var(--shadow); border-left: 5px solid var(--accent); display: flex; flex-direction: column; justify-content: center; gap: 10px; }
-    .reason-num { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 700; min-height: 15px; }
-    .reason-text { font-size: 22px; line-height: 1.4; font-style: italic; }
+    .love-hero { background: var(--surface); border-radius: 28px; padding: 18px; margin-bottom: 8px; animation: rise .32s ease both; }
+    .love-hero .lbl { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--hint); font-weight: 700; }
+    .love-hero h2 { font-size: 24px; line-height: 1.2; margin: 6px 0 14px; }
+    .reason-card { margin: 0 0 12px; padding: 22px 20px; border-radius: 22px; min-height: 150px; background: #17171a; color: #fff; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+    .reason-num { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 700; min-height: 15px; }
+    .reason-text { font-size: 21px; line-height: 1.4; font-style: italic; }
+    .reason-card.idle .reason-text { color: rgba(255, 255, 255, .45); font-style: normal; font-size: 17px; }
+    .love-hero .count { text-align: center; font-size: 13px; color: var(--hint); margin-top: 10px; }
+
+    /* Вишлист */
+    .wl-thumb { width: 56px; height: 56px; border-radius: 14px; flex: none; background: var(--sage); overflow: hidden; display: grid; place-items: center; color: var(--hint); }
+    .wl-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .wl-thumb svg { width: 22px; height: 22px; }
+    .price { font-weight: 700; color: var(--text); font-size: 14px; margin-top: 3px; }
+    .wl-total { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 4px 12px; color: var(--hint); font-size: 13px; }
 
     /* Фото */
     .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -204,58 +192,96 @@
     .viewer .bar { display: flex; gap: 8px; padding: 12px 16px calc(16px + env(safe-area-inset-bottom)); }
     .viewer .bar .btn { flex: 1; }
     .viewer .btn.ghost { background: rgba(255, 255, 255, .14); color: #fff; }
-    .counter { text-align: center; color: var(--on-hint); font-size: 13px; padding-top: 14px; }
+    .counter { text-align: center; color: rgba(255, 255, 255, .6); font-size: 13px; padding-top: 14px; }
 
     /* Окно формы */
-    .overlay { position: fixed; inset: 0; background: rgba(6, 12, 4, .55); z-index: 20; display: flex; align-items: flex-end; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
-    .sheet { width: 100%; max-height: 92vh; overflow-y: auto; background: #fbfdf8; color: var(--text); border-radius: 28px 28px 0 0; padding: 24px 18px calc(24px + env(safe-area-inset-bottom)); animation: slide .25s ease; }
-    @keyframes slide { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+    .overlay { position: fixed; inset: 0; background: rgba(10, 10, 12, .45); z-index: 20; display: flex; align-items: flex-end; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: fade .2s ease; }
+    .sheet { width: 100%; max-height: 92vh; overflow-y: auto; background: #fff; color: var(--text); border-radius: 28px 28px 0 0; padding: 24px 18px calc(24px + env(safe-area-inset-bottom)); animation: slide .28s var(--ease); }
+    @keyframes slide { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
     .sheet h3 { margin: 0 0 6px; font-size: 22px; font-weight: 700; }
     label { display: block; font-size: 13px; color: var(--hint); margin: 14px 0 6px; }
     input, textarea, select { width: 100%; padding: 13px 14px; font-family: var(--sans); font-size: 16px; border-radius: 14px; border: 1.5px solid transparent; background: var(--surface2); color: var(--text); color-scheme: light; outline: none; }
-    input:focus, textarea:focus, select:focus { border-color: var(--accent); background: #fff; }
-    input::placeholder, textarea::placeholder { color: rgba(36, 58, 27, .38); }
-    select option { background: #fff; color: #243a1b; }
+    input:focus, textarea:focus, select:focus { border-color: var(--ink); background: #fff; }
+    input::placeholder, textarea::placeholder { color: rgba(20, 20, 22, .35); }
+    select option { background: #fff; color: #141416; }
     textarea { min-height: 96px; resize: vertical; }
-    .levels { display: flex; gap: 8px; }
-    .level { flex: 1; padding: 12px 6px; border-radius: 14px; border: 2px solid transparent; background: var(--surface2); color: var(--text); font-size: 13px; text-align: center; }
-    .level.sel.red { border-color: var(--red); background: #fbe7e5; }
-    .level.sel.yellow { border-color: var(--yellow); background: #fbf1d9; }
-    .level.sel.green { border-color: var(--green); background: #e1f3e8; }
     .actions { display: flex; gap: 10px; margin-top: 22px; }
     .actions .btn { flex: 1; }
-    .toast { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); z-index: 60; max-width: 90%; text-align: center; background: #243a1b; color: #fff; padding: 11px 18px; border-radius: 16px; font-size: 14px; font-weight: 700; box-shadow: 0 8px 22px rgba(0, 0, 0, .35); }
+    .toast { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); z-index: 60; max-width: 90%; text-align: center; background: var(--ink); color: #fff; padding: 11px 18px; border-radius: 16px; font-size: 14px; font-weight: 700; box-shadow: 0 8px 22px rgba(0, 0, 0, .25); animation: fade .2s ease; }
 
     /* Выбор фона */
     .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
     .swatch { aspect-ratio: 1; border-radius: 14px; border: 2.5px solid transparent; color: #fff; font-size: 11px; display: flex; align-items: flex-end; justify-content: center; padding: 6px 2px; }
     .swatch.sel { border-color: var(--accent); }
-    .swatch.photo-sw { background-size: cover; background-position: center; }
 
-    /* PIN */
-    .pin-wrap { text-align: center; padding-top: 10px; }
-    .pin-wrap .lock { color: var(--on); display: grid; place-items: center; }
-    .pin-wrap .lock svg { width: 34px; height: 34px; }
-    .pin-dots { display: flex; justify-content: center; gap: 16px; margin: 18px 0 26px; }
-    .pin-dots span { width: 14px; height: 14px; border-radius: 50%; border: 1.8px solid var(--on); }
-    .pin-dots span.on { background: var(--on); }
-    .pin-dots.shake { animation: shake .4s; }
-    @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
-    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 290px; margin: 0 auto; }
-    .key { height: 60px; border-radius: 20px; border: 0; background: var(--surface); color: var(--text); font-size: 23px; box-shadow: var(--shadow); }
-    .key:active { background: var(--sage); }
-    .key.empty { visibility: hidden; }
+    /* ===== Сегодня: вопрос дня, настроение, «скучаю», «помнишь?» ===== */
+    .today { display: flex; flex-direction: column; gap: 8px; }
+    .tcard { position: relative; padding: 16px; border-radius: 22px; background: var(--surface); color: var(--text); animation: rise .32s ease both; }
+    .tcard .lbl { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--hint); font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .tcard .lbl .more { letter-spacing: 0; text-transform: none; font-weight: 400; font-size: 13px; color: var(--hint); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+    .qtext { font-size: 18px; line-height: 1.3; font-weight: 700; margin: 8px 0 12px; }
+    .ans { border-radius: 16px; background: var(--surface2); padding: 12px 14px; margin-top: 8px; }
+    .ans .who { font-size: 12px; color: var(--hint); font-weight: 700; margin-bottom: 4px; }
+    .ans .txt { white-space: pre-wrap; word-break: break-word; line-height: 1.45; -webkit-user-select: text; user-select: text; }
+    .ans.locked { display: flex; align-items: center; gap: 10px; color: var(--hint); font-size: 14px; }
+    .ans.locked svg { width: 18px; height: 18px; flex: none; }
+    .ans.wait { color: var(--hint); font-size: 14px; }
+    .moods { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 10px 0 2px; }
+    .mood { aspect-ratio: 1; border-radius: 14px; border: 2px solid transparent; background: var(--surface2); font-size: 22px; padding: 0; display: grid; place-items: center; transition: transform .12s ease; }
+    .mood:active { transform: scale(.9); }
+    .mood.sel { border-color: var(--accent); background: var(--accent-soft); }
+    .moodline { font-size: 14px; color: var(--hint); margin-top: 8px; line-height: 1.45; word-break: break-word; }
+    .moodline b { color: var(--text); }
+    .miss { display: flex; align-items: center; gap: 14px; padding: 12px 16px 12px 12px; border-radius: 22px; border: 0; width: 100%; text-align: left; color: #fff; background: var(--accent); animation: rise .32s ease both; transition: transform .12s ease; }
+    .miss:active { transform: scale(.98); }
+    .miss .heart { width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .2); display: grid; place-items: center; flex: none; }
+    .miss .heart svg { width: 22px; height: 22px; }
+    .miss.beat .heart svg { animation: beat .5s ease; }
+    @keyframes beat { 0% { transform: scale(1); } 30% { transform: scale(1.35); } 60% { transform: scale(.92); } 100% { transform: scale(1); } }
+    .miss .t1 { font-size: 17px; font-weight: 700; }
+    .miss .t2 { font-size: 13px; opacity: .88; margin-top: 1px; }
+    .remember .photo-big { margin-top: 12px; border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--sage); }
+    .remember .photo-big img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .remember .rtext { font-size: 16px; line-height: 1.45; font-style: italic; margin-top: 8px; white-space: pre-wrap; word-break: break-word; }
+    .remember .rsub { font-size: 13px; color: var(--hint); margin-top: 6px; }
+
+    /* Календарь настроений */
+    .monthbar { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 12px; }
+    .monthbar .m { font-size: 18px; font-weight: 700; }
+    .monthbar button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--surface); color: var(--text); display: grid; place-items: center; }
+    .monthbar button svg { width: 18px; height: 18px; }
+    .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; background: var(--surface); border-radius: 22px; padding: 12px 10px; color: var(--text); }
+    .cal .wd { text-align: center; font-size: 11px; color: var(--hint); padding-bottom: 4px; }
+    .cal .day { min-height: 58px; border-radius: 12px; background: var(--surface2); padding: 4px 2px; display: flex; flex-direction: column; align-items: center; gap: 1px; border: 0; color: var(--text); font-family: var(--sans); }
+    .cal .day.blank { background: transparent; }
+    .cal .day.today { outline: 2px solid var(--accent); }
+    .cal .day .n { font-size: 11px; color: var(--hint); }
+    .cal .day .e { font-size: 16px; line-height: 1.15; }
+    .cal-legend { display: flex; gap: 14px; justify-content: center; font-size: 12px; color: var(--hint); margin: 10px 0 18px; }
+
+    /* Нижняя панель */
+    #tabbar { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 10;
+      display: flex; gap: 2px; padding: 6px; border-radius: 40px; background: #151517; box-shadow: 0 12px 30px rgba(0, 0, 0, .28);
+      transition: transform .35s var(--ease), opacity .25s ease; }
+    #tabbar.hidden { transform: translate(-50%, 140%); opacity: 0; pointer-events: none; }
+    #tabbar button { position: relative; z-index: 1; height: 52px; padding: 0 15px; border: 0; border-radius: 30px; background: none; color: rgba(255, 255, 255, .5);
+      display: flex; align-items: center; gap: 0; font-size: 14px; font-weight: 700; transition: color .3s ease; }
+    #tabbar button svg { width: 21px; height: 21px; flex: none; }
+    #tabbar button .t { max-width: 0; margin-left: 0; overflow: hidden; white-space: nowrap; transition: max-width .35s var(--ease), margin-left .35s var(--ease); }
+    #tabbar button.on { color: #fff; }
+    #tabbar button.on .t { max-width: 90px; margin-left: 8px; }
+    #tabbar .ind { position: absolute; z-index: 0; top: 6px; height: 52px; border-radius: 30px; background: #38383c; transition: left .35s var(--ease), width .35s var(--ease); }
 
     /* Приветствие */
-    .welcome { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px; background: linear-gradient(160deg, #1d2a1c, #0b100a); color: var(--on); animation: fade .5s ease; }
+    .welcome { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px; background: #141416; color: #fff; animation: fade .5s ease; }
     .welcome h1 { font-size: 36px; line-height: 1.15; margin: 0 0 12px; }
-    .welcome p { font-size: 19px; line-height: 1.5; margin: 0 0 36px; color: var(--on-hint); font-style: italic; max-width: 320px; }
-    .welcome .btn { padding: 16px 40px; font-size: 16px; border-radius: 20px; }
+    .welcome p { font-size: 19px; line-height: 1.5; margin: 0 0 36px; color: rgba(255, 255, 255, .6); font-style: italic; max-width: 320px; }
+    .welcome .btn { padding: 16px 40px; font-size: 16px; border-radius: 20px; background: #fff; color: #141416; }
   </style>
 </head>
 <body>
-  <div id="bg"></div>
   <div id="app"></div>
+  <nav id="tabbar" aria-label="Разделы"><div class="ind"></div></nav>
 
   <script>
     const tg = (window.Telegram && window.Telegram.WebApp) || {
@@ -283,31 +309,33 @@
 
     // Имена (менять только здесь)
     const HIM = "Иса";
-    const HER = "Жанм";
+    const HER = "Малика";
+    // Падежи имён: кого нет? (род.), кому? (дат.), кого? (вин.)
+    const NAMES = {
+      isa:    { nom: HIM, gen: "Исы",   dat: "Исе",    acc: "Ису" },
+      makosh: { nom: HER, gen: "Малики", dat: "Малике", acc: "Малику" }
+    };
 
-    const WELCOME_TITLE = "Привет, " + HER + "!";
     const WELCOME_TEXT = "Добро пожаловать в наш виртуальный дневник";
 
     const SECTIONS = {
-      dates:   { icon: "calendar", title: "Важные даты" },
-      trips:   { icon: "suitcase", title: "Наши поездки с воспоминаниями" },
-      isa:     { icon: "user",     title: "Предпочтения Исы" },
-      makosh:  { icon: "user",     title: "Предпочтения " + HER },
-      wishes:  { icon: "compass",  title: "Хотим вместе" },
-      gifts:   { icon: "gift",     title: "Идеи подарков" },
-      reasons: { icon: "heart",    title: "Почему я тебя люблю" },
-      coupons: { icon: "ticket",   title: "Купоны любви" },
-      letters: { icon: "mail",     title: "Письма в будущее" }
+      dates:    { icon: "calendar", title: "Важные даты" },
+      trips:    { icon: "suitcase", title: "Наши поездки" },
+      wishes:   { icon: "compass",  title: "Хотим вместе" },
+      wishlist: { icon: "gift",     title: "Вишлист" },
+      coupons:  { icon: "ticket",   title: "Купоны любви" },
+      letters:  { icon: "mail",     title: "Письма в будущее" }
     };
 
-    const LEVELS = {
-      red:    { name: "Красный", hint: "важно" },
-      yellow: { name: "Жёлтый",  hint: "не сильно, но желательно" },
-      green:  { name: "Зелёный", hint: "предпочтительно, но можно и без этого" }
-    };
-    const LEVEL_ORDER = { red: 0, yellow: 1, green: 2 };
+    // Нижняя панель: корневые вкладки
+    const TABS = [
+      { name: "home",     icon: "home",  title: "Главная" },
+      { name: "us",       icon: "us",    title: "Мы" },
+      { name: "wishlist", icon: "gift",  title: "Вишлист" },
+      { name: "love",     icon: "heart", title: "Любовь" }
+    ];
 
-    // Варианты фона (выбирает только Иса; можно ещё загрузить своё фото)
+    // Фон карточки «Мы вместе» (выбирает только Иса; можно ещё загрузить своё фото)
     const BG_PRESETS = [
       { id: "graphite", name: "Графит", css: "linear-gradient(160deg,#171a20,#0b0c0f)", top: "#14171c" },
       { id: "night",    name: "Ночь",   css: "linear-gradient(160deg,#142033,#070a11)", top: "#101a2a" },
@@ -316,6 +344,7 @@
       { id: "coal",     name: "Уголь",  css: "#0a0a0b",                                  top: "#0a0a0b" }
     ];
 
+    // Встроенные причины Исы для Малики (их видит только Малика)
     const REASONS = [
       "Твоя улыбка, которая поднимает мне настроение",
       "Твои глаза, которые дают видение будущего",
@@ -344,13 +373,146 @@
     const SEED_DATES = [
       { id: "seed_anniv",  title: "Наша годовщина",             date: START,        repeat: "yearly", note: "День, когда всё началось" },
       { id: "seed_bd_isa", title: "День рождения Исы",          date: "2005-08-16", repeat: "yearly", note: "" },
-      { id: "seed_bd_mak", title: "День рождения " + HER,       date: "2006-03-20", repeat: "yearly", note: "" }
+      { id: "seed_bd_mak", title: "День рождения " + NAMES.makosh.gen, date: "2006-03-20", repeat: "yearly", note: "" }
     ];
 
     // Письма, которые лежат в приложении с самого начала.
     // Пример: { id: "seed_l1", title: "Открой в годовщину", from: "isa", openDate: "2026-08-13", text: "Текст письма" }
     // from: "isa" (от Исы) или "her" (от второго человека)
     const SEED_LETTERS = [];
+
+    // Настроение дня (k менять не нужно: по нему хранится выбор)
+    const MOODS = [
+      { k: "love",  e: "🥰", name: "влюблённое" },
+      { k: "happy", e: "😊", name: "хорошее" },
+      { k: "calm",  e: "😌", name: "спокойное" },
+      { k: "tired", e: "😴", name: "уставшее" },
+      { k: "sad",   e: "😔", name: "грустное" },
+      { k: "angry", e: "😤", name: "на нервах" }
+    ];
+
+    // Вопрос дня: идут по кругу, каждый день следующий. Можно дописывать новые в конец.
+    const QUESTIONS = [
+      "Какой момент с нами за последний месяц ты вспоминаешь чаще всего?",
+      "Что я делаю такого, от чего тебе сразу становится спокойнее?",
+      "Куда бы ты поехал(а) со мной, если бы завтра был свободный день и любые деньги?",
+      "Какая моя привычка тебя смешит?",
+      "О чём ты мечтал(а) в детстве, а сейчас уже не мечтаешь?",
+      "Что для тебя идеальное воскресенье вдвоём?",
+      "Какую песню ты бы назвал(а) «нашей»?",
+      "Что ты подумал(а) обо мне, когда увидел(а) в первый раз?",
+      "Что ты перенял(а) у меня?",
+      "Какое блюдо ты хочешь, чтобы мы приготовили вместе?",
+      "Что тебя сегодня порадовало, даже если мелочь?",
+      "Какой комплимент от меня ты помнишь до сих пор?",
+      "Чего тебе сейчас не хватает от меня? Честно",
+      "Каким ты видишь наш обычный день через пять лет?",
+      "Какой фильм ты бы хотел(а) посмотреть со мной в эти выходные?",
+      "Что сегодня вызвало у тебя благодарность?",
+      "Какая у тебя самая странная мечта?",
+      "Что бы ты сказал(а) себе, если бы встретил(а) себя в 15 лет?",
+      "В какой момент ты понял(а), что я тебе нравлюсь?",
+      "Что тебя больше всего вдохновляет в последнее время?",
+      "Какой подарок от меня тебе запомнился больше всего?",
+      "Чего ты боишься, но редко об этом говоришь?",
+      "Какая традиция у нас уже есть, а какую хочется завести?",
+      "Если бы мы открыли своё дело вдвоём, что бы это было?",
+      "Какой запах напоминает тебе обо мне?",
+      "Что ты хочешь успеть сделать до конца этого года?",
+      "Как я могу поддержать тебя на этой неделе?",
+      "Какое твоё самое тёплое воспоминание из детства?",
+      "В чём мы с тобой похожи сильнее всего?",
+      "В чём мы с тобой совсем разные, и тебе это нравится?",
+      "Что ты любишь делать наедине с собой?",
+      "Какое место в городе ты считаешь «нашим»?",
+      "Если бы у нас был питомец, кто это был бы и как его зовут?",
+      "Какая книга или фильм тебя сильно изменили?",
+      "Чем ты гордишься в себе за этот год?",
+      "Какое моё качество ты бы хотел(а) взять себе?",
+      "Какой самый смешной момент у нас был?",
+      "Когда ты сильнее всего чувствуешь мою любовь?",
+      "Какое свидание ты хочешь, но стесняешься предложить?",
+      "О чём ты думаешь перед сном чаще всего?",
+      "Какая страна у тебя в списке «обязательно вместе»?",
+      "Что тебя выводит из себя быстрее всего?",
+      "Как ты отдыхаешь лучше всего: дома, в городе или на природе?",
+      "Какое твоё любимое время года и почему?",
+      "Если бы можно было прожить один день заново, какой бы ты выбрал(а)?",
+      "Что ты хотел(а) бы чаще слышать от меня?",
+      "Какой мой поступок тебя по-настоящему тронул?",
+      "Как выглядит твоя идеальная кухня или квартира?",
+      "Что бы ты сделал(а), если бы точно знал(а), что не провалишься?",
+      "Какая еда у тебя ассоциируется с домом?",
+      "Кто из людей вокруг тебя вдохновляет и чем?",
+      "Чему ты хочешь научиться в ближайший год?",
+      "Какая у тебя любимая фотография нас?",
+      "Что тебя больше всего удивило во мне?",
+      "Как ты понимаешь, что у меня плохое настроение?",
+      "Что лучше: неожиданный сюрприз или заранее спланированный праздник?",
+      "Какое твоё самое смелое решение в жизни?",
+      "Что ты хотел(а) бы изменить в нашем быту?",
+      "Какое слово лучше всего описывает нас двоих?",
+      "Если бы мы снимали фильм о нас, как бы он назывался?",
+      "Как ты хочешь отметить нашу следующую годовщину?",
+      "Что тебе сегодня было трудно?",
+      "Какая мелочь от меня делает твой день лучше?",
+      "О чём ты переживаешь сейчас больше всего?",
+      "Какой навык у тебя есть, о котором мало кто знает?",
+      "Где ты хочешь встретить следующий Новый год?",
+      "Какой был самый счастливый день в этом месяце?",
+      "Что ты хочешь, чтобы мы чаще делали вместе?",
+      "Что бы ты положил(а) в нашу «капсулу времени»?",
+      "Какой совет от родителей ты считаешь самым ценным?",
+      "Какие у тебя любимые три слова на любом языке?",
+      "Какую суперсилу ты бы выбрал(а) и зачем?",
+      "Что тебя больше всего успокаивает, когда ты злишься?",
+      "Какая у нас самая лучшая поездка и чем?",
+      "Какую привычку ты хочешь бросить, а какую завести?",
+      "Что для тебя значит дом?",
+      "Как тебя лучше всего поздравлять с днём рождения?",
+      "Что ты чувствуешь, когда мы долго не видимся?",
+      "Какой самый вкусный завтрак в твоей жизни?",
+      "Каким человеком ты был(а) в школе?",
+      "Что я делаю лучше всех на свете, по-твоему?",
+      "Какие три вещи ты бы взял(а) на необитаемый остров?",
+      "Чем мы займёмся, когда нам будет по 70?",
+      "Какое у тебя самое любимое воспоминание о нашем первом месяце?",
+      "Какой твой любимый способ проводить вечер после тяжёлого дня?",
+      "Что о тебе мне важно знать, даже если я не спрашиваю?",
+      "Если бы ты мог(ла) написать письмо мне в будущее, что бы там было?",
+      "Какая музыка сейчас у тебя в голове?",
+      "Что заставляет тебя чувствовать себя в безопасности?",
+      "Какой вид спорта или активность хочешь попробовать со мной?",
+      "Чему ты радуешься в нашей жизни прямо сейчас?",
+      "Какой мой взгляд или жест тебе нравится больше всего?",
+      "Что бы ты приготовил(а) мне на ужин-сюрприз?",
+      "Чего ты ждёшь от этой недели?",
+      "Какая у тебя любимая фраза или цитата?",
+      "Что для тебя важнее: много друзей или пара самых близких?",
+      "Как ты хочешь провести свой идеальный день рождения?",
+      "Какое решение за этот год ты считаешь самым правильным?",
+      "Что ты делаешь, когда скучаешь по мне?",
+      "Какая у тебя самая любимая вещь в гардеробе?",
+      "О каком моменте нашей истории ты бы хотел(а) рассказать детям?",
+      "Что бы ты пожелал(а) нам на этот месяц?",
+      "Чем тебе нравится заниматься руками?",
+      "Какое правило в отношениях ты считаешь самым важным?",
+      "Что тебя больше всего удивило в этом году?",
+      "Если бы мы поменялись местами на день, что бы ты сделал(а) первым делом?",
+      "Какой у тебя любимый способ мириться?",
+      "Что ты хотел(а) бы попробовать впервые вместе со мной?",
+      "Какой звук или голос тебя сразу успокаивает?",
+      "Какой момент сегодня ты бы хотел(а) разделить со мной?",
+      "Что ты чувствуешь, когда видишь меня после долгого дня?",
+      "Какую одну вещь ты бы улучшил(а) в своём утре?",
+      "О чём ты давно хотел(а) меня спросить?",
+      "Что в нас с тобой самое настоящее?",
+      "Какой город ты бы выбрал(а), чтобы пожить там год?",
+      "Что ты любишь в себе больше всего?",
+      "Чем ты хочешь, чтобы мы гордились через десять лет?",
+      "Какая маленькая победа была у тебя на этой неделе?",
+      "За что ты любишь меня сегодня?"
+    ];
 
     // =====================================================================
     //   ДАННЫЕ
@@ -366,17 +528,17 @@
       return {
         dates: [], trips: trips, prefs: { our: [], isa: [], makosh: [] },
         letters: [], wishes: [], gifts: [], reasons: [], coupons: [],
+        answers: [], moods: [], misses: [], wishlist: [],
         couponUsed: {}, seeded: [], settings: { bg: null }
       };
     }
 
-    function isHer(v) { return v === "her" || v === "Макош" || v === HER; }
+    function isHer(v) { return v === "her" || v === "makosh" || v === "Макош" || v === "Жанм" || v === HER; }
 
     function migrate(st) {
       st.letters.forEach(l => { if (l.from === "Иса") l.from = "isa"; else if (isHer(l.from)) l.from = "her"; });
-      st.gifts.forEach(g => { if (g.for === "Иса") g.for = "isa"; else if (isHer(g.for)) g.for = "her"; });
       st.dates.forEach(d => {
-        if (d.id === "seed_bd_mak" && d.title === "День рождения Макош") d.title = "День рождения " + HER;
+        if (d.id === "seed_bd_mak" && /^День рождения (Макош|Жанм|Малика)$/.test(d.title)) d.title = "День рождения " + NAMES.makosh.gen;
         if (d.id === "seed_anniv" && d.title === "Наша годовщина 💞") d.title = "Наша годовщина";
       });
     }
@@ -390,7 +552,7 @@
           const st = Object.assign({}, d, s);
           delete st.songs;
           st.prefs = Object.assign(d.prefs, s.prefs || {});
-          ["dates", "trips", "letters", "wishes", "gifts", "reasons", "coupons", "seeded"].forEach(k => {
+          ["dates", "trips", "letters", "wishes", "gifts", "reasons", "coupons", "seeded", "answers", "moods", "misses", "wishlist"].forEach(k => {
             if (!Array.isArray(st[k])) st[k] = d[k];
           });
           if (!st.couponUsed || typeof st.couponUsed !== "object") st.couponUsed = {};
@@ -508,14 +670,20 @@
       pencil:   '<path d="M4 20l1-4L16 5l3 3L8 19z"/>',
       quote:    '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/>',
       sliders:  '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
-      search:   '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/>'
+      search:   '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/>',
+      home:     '<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>',
+      us:       '<circle cx="9" cy="8" r="3.2"/><circle cx="16.5" cy="9" r="2.6"/><path d="M3.5 19c0-3.2 2.6-5 5.5-5s5.5 1.8 5.5 5M14.5 14.3c3 0 5.5 1.5 5.5 4.7"/>',
+      plus:     '<path d="M12 5v14M5 12h14"/>',
+      smile:    '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2M9 9.5h.01M15 9.5h.01"/>',
+      chat:     '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>',
+      image:    '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>'
     };
     function ic(name) {
       const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       s.setAttribute("viewBox", "0 0 24 24");
       s.setAttribute("fill", "none");
       s.setAttribute("stroke", "currentColor");
-      s.setAttribute("stroke-width", "1.6");
+      s.setAttribute("stroke-width", "1.8");
       s.setAttribute("stroke-linecap", "round");
       s.setAttribute("stroke-linejoin", "round");
       s.innerHTML = ICONS[name] || "";
@@ -582,7 +750,7 @@
       return { y, m, d };
     }
 
-    const fromLabel = v => "От " + (isHer(v) ? HER : "Исы");
+    const fromLabel = v => "От " + (isHer(v) ? NAMES.makosh.gen : NAMES.isa.gen);
 
     // =====================================================================
     //   ОКНА: ФОРМА И ЧТЕНИЕ
@@ -595,25 +763,7 @@
 
       opts.fields.forEach(f => {
         body.append(h("label", {}, f.label));
-        if (f.type === "level") {
-          if (!values[f.key]) values[f.key] = "red";
-          const wrap = h("div", { class: "levels" });
-          Object.keys(LEVELS).forEach(k => {
-            const b = h("button", { type: "button", class: "level " + k },
-              h("div", { class: "dot " + k, style: "margin:0 auto 8px" }),
-              LEVELS[k].name,
-              h("div", { style: "font-size:11px;color:var(--hint);margin-top:3px" }, LEVELS[k].hint));
-            b.onclick = () => {
-              values[f.key] = k;
-              wrap.querySelectorAll(".level").forEach(x => x.classList.remove("sel"));
-              b.classList.add("sel");
-              haptic();
-            };
-            if (values[f.key] === k) b.classList.add("sel");
-            wrap.append(b);
-          });
-          body.append(wrap);
-        } else if (f.type === "select") {
+        if (f.type === "select") {
           const s = h("select", {}, f.options.map(o => h("option", { value: o[0] }, o[1])));
           s.value = values[f.key] || f.options[0][0];
           inputs[f.key] = s;
@@ -625,6 +775,7 @@
           body.append(t);
         } else {
           const i = h("input", { type: f.type || "text", placeholder: f.placeholder || "" });
+          if (f.inputmode) i.setAttribute("inputmode", f.inputmode);
           i.value = values[f.key] || "";
           inputs[f.key] = i;
           body.append(i);
@@ -642,11 +793,12 @@
         for (const k in inputs) out[k] = inputs[k].value.trim();
         const missing = opts.fields.find(f => f.required && !out[f.key]);
         if (missing) { inputs[missing.key].focus(); haptic(); return; }
-        opts.onSave(out);
+        const res = opts.onSave(out);
         haptic("medium");
         close();
         render();
-      } }, "Сохранить"));
+        if (opts.afterSave) opts.afterSave(res);
+      } }, opts.saveText || "Сохранить"));
       body.append(actions);
 
       if (opts.onDelete) {
@@ -690,50 +842,49 @@
     //   ФОН
     // =====================================================================
     let bgUrl = null;
-    let homeTop = BG_PRESETS[0].top;
     let lastBgKey = null;
     let role = SYNC_ON ? (function () { try { return localStorage.getItem("role_v1") || ""; } catch (e) { return ""; } })() : "isa";
 
     // Менять фон может только Иса (на сервере это тоже проверяется)
     function canEditBg() { return !REMOTE || role === "isa"; }
 
+    // Фон карточки «Мы вместе»: цвет из набора или фото
+    let heroBg = { css: BG_PRESETS[0].css, photo: false };
+    function paintHero() {
+      const el = document.querySelector(".together");
+      if (!el) return;
+      el.style.background = heroBg.css;
+      el.style.backgroundSize = "cover";
+      el.style.backgroundPosition = "center";
+      el.classList.toggle("has-photo", heroBg.photo);
+    }
+
     async function applyBackground() {
-      const el = document.getElementById("bg");
       const b = state.settings && state.settings.bg;
       lastBgKey = stable(b || null);
-      if (bgUrl) { URL.revokeObjectURL(bgUrl); bgUrl = null; }
-      let top = BG_PRESETS[0].top;
-      let usePreset = true;
+      let next = null;
       if (b && b.type === "photo" && b.id) {
         try {
           const u = await photoApi.url(b.id, "full");
           if (lastBgKey !== stable((state.settings && state.settings.bg) || null)) { URL.revokeObjectURL(u); return; }
+          if (bgUrl) URL.revokeObjectURL(bgUrl);
           bgUrl = u;
-          el.style.background = "";
-          el.style.backgroundImage = 'url("' + u + '")';
-          el.classList.add("has-photo");
-          top = "#0e1013";
-          usePreset = false;
+          next = { css: '#17171a url("' + u + '")', photo: true };
         } catch (e) { /* не удалось загрузить: покажем обычный фон */ }
       }
-      if (usePreset) {
+      if (!next) {
+        if (bgUrl) { URL.revokeObjectURL(bgUrl); bgUrl = null; }
         const p = BG_PRESETS.find(x => b && x.id === b.id) || BG_PRESETS[0];
-        el.classList.remove("has-photo");
-        el.style.backgroundImage = "";
-        el.style.background = p.css;
-        top = p.top;
+        next = { css: p.css, photo: false };
       }
-      homeTop = top;
-      syncChrome();
+      heroBg = next;
+      paintHero();
     }
 
-    // Цвет шапки Telegram: на главной по фону, на внутренних экранах светлый
+    // Цвет шапки Telegram: везде светлый, как фон приложения
     function syncChrome() {
-      const inner = stack.length > 1;
-      document.body.classList.toggle("inner", inner);
-      const c = inner ? "#dcebd0" : homeTop;
+      const c = "#f2f1ee";
       try { tg.setHeaderColor(c); tg.setBackgroundColor(c); } catch (e) {}
-      document.documentElement.style.background = c;
     }
 
     function setBg(v) {
@@ -747,7 +898,7 @@
       const body = h("div", {});
       body.append(h("h3", {}, "Оформление"));
       body.append(h("div", { class: "sub", style: "margin:4px 0 14px" },
-        REMOTE ? "Фон увидят и у тебя, и у " + HER + ". Менять его можешь только ты." : "Фон на этом устройстве."));
+        (REMOTE ? "Фон карточки «Мы вместе» увидят и у тебя, и у " + NAMES.makosh.gen + ". Менять его можешь только ты." : "Фон карточки «Мы вместе» на этом устройстве.")));
 
       const overlay = h("div", { class: "overlay" }, h("div", { class: "sheet" }, body));
       const close = () => overlay.remove();
@@ -842,11 +993,14 @@
           f["memories:" + m.id] = { col: "memories", id: m.id, data: { id: m.id, tripId: t.id, text: m.text } };
         });
       });
-      ["our", "isa", "makosh"].forEach(k => (state.prefs[k] || []).forEach(o => put("prefs_" + k, o)));
       state.reasons.forEach(o => put("reasons", o));
+      state.wishlist.forEach(o => put("wishlist", o));
       state.coupons.forEach(o => put("coupons", o));
       state.letters.forEach(o => put("letters", o));
       state.wishes.forEach(o => put("wishes", o));
+      state.answers.forEach(o => put("answers", o));
+      state.moods.forEach(o => put("moods", o));
+      state.misses.forEach(o => put("misses", o));
       Object.keys(state.couponUsed).forEach(cid => {
         f["couponUsed:cu_" + cid] = { col: "couponUsed", id: "cu_" + cid, data: { cid: cid, on: state.couponUsed[cid] } };
       });
@@ -856,10 +1010,13 @@
       return f;
     }
 
+    // Разделы «Предпочтения» убраны с экрана: их записи на сервере не трогаем
+    const isRetired = col => col.indexOf("prefs_") === 0;
+
     function listFor(col) {
-      if (col.indexOf("prefs_") === 0) return state.prefs[col.slice(6)] || null;
       return { dates: state.dates, trips: state.trips, reasons: state.reasons, coupons: state.coupons,
-               letters: state.letters, wishes: state.wishes }[col] || null;
+               letters: state.letters, wishes: state.wishes, wishlist: state.wishlist,
+               answers: state.answers, moods: state.moods, misses: state.misses }[col] || null;
     }
 
     // Обновляем объект «на месте», чтобы открытые окна не потеряли ссылку на запись
@@ -894,8 +1051,10 @@
       const i = list.findIndex(x => x.id === it.id);
       if (it.deleted) { if (i >= 0) list.splice(i, 1); return; }
       const obj = Object.assign({}, d);
+      // Старые причины без автора: автор — тот, кто сохранил запись на сервере
+      if (it.col === "reasons" && !obj.who) obj.who = it.author === "makosh" ? "makosh" : "isa";
       if (it.col === "trips") obj.memories = i >= 0 ? list[i].memories : [];
-      if (it.col === "trips" || it.col === "wishes") obj.photoCount = (i >= 0 && list[i].photoCount) || 0;
+      if (it.col === "trips" || it.col === "wishes" || it.col === "wishlist") obj.photoCount = (i >= 0 && list[i].photoCount) || 0;
       if (i >= 0) assignInPlace(list[i], obj); else list.push(obj);
     }
 
@@ -904,8 +1063,14 @@
       switch (rec.col) {
         case "dates": case "trips": case "coupons": return d.title || "";
         case "wishes": return d.text || "";
+        case "wishlist": return (d.text || "") + (d.price ? " — " + d.price : "");
+        // Текст причины не уходит в уведомление: пусть прочитает в приложении
+        case "reasons": return "";
         case "memories": { const t = state.trips.find(x => x.id === d.tripId); return t ? t.title : ""; }
         case "couponUsed": { const c = COUPONS.concat(state.coupons).find(x => x.id === d.cid); return c ? c.title : ""; }
+        // Текст ответа не отправляем в уведомление: пусть второй сначала ответит сам
+        case "answers": case "misses": return "";
+        case "moods": { const m = MOODS.find(x => x.k === d.mood); return m ? m.e + " " + m.name + (d.note ? " · " + d.note : "") : ""; }
         default: return String(d.text || d.title || "").slice(0, 80);
       }
     }
@@ -945,8 +1110,8 @@
     }
 
     function afterRemoteChange() {
-      const cur = stack[stack.length - 1];
-      if (cur.name !== "gifts") render();
+      // Не перерисовываем экран, пока открыто окно формы, чтобы не сбить ввод
+      if (!document.querySelector(".overlay, .viewer")) render();
       if (stable(state.settings.bg || null) !== lastBgKey) applyBackground();
     }
 
@@ -958,7 +1123,10 @@
         if (snap[key] !== stable(rec.data)) ops.push({ op: "put", col: rec.col, id: rec.id, data: rec.data, label: labelFor(rec) });
       });
       Object.keys(snap).forEach(key => {
-        if (!(key in flat)) { const i = key.indexOf(":"); ops.push({ op: "del", col: key.slice(0, i), id: key.slice(i + 1) }); }
+        if (key in flat) return;
+        const i = key.indexOf(":"), col = key.slice(0, i);
+        if (isRetired(col)) return;
+        ops.push({ op: "del", col: col, id: key.slice(i + 1) });
       });
       for (let i = 0; i < ops.length; i += 25) {
         const chunk = ops.slice(i, i + 25);
@@ -1020,8 +1188,7 @@
         else { await pull(false); await pushDiff(false); }
         lastSyncError = "";
         setSyncUI("ok");
-        const pn = stack[stack.length - 1].name;
-        if (pn === "home" || pn === "trips" || pn === "wishes") refreshPhotoCounts();
+        if (PHOTO_PAGES.has(stack[stack.length - 1].name)) refreshPhotoCounts();
         if (role === "isa" && partnerLinked !== true) fetchRole();
       } catch (e) {
         const code = String(e && e.message || "");
@@ -1071,7 +1238,7 @@
         }
         const linked = !!r.linked, link = r.invite || "";
         if (linked !== partnerLinked || link !== inviteLink) { partnerLinked = linked; inviteLink = link; changed = true; }
-        if (changed && stack[stack.length - 1].name === "home") render();
+        if (changed && !document.querySelector(".overlay, .viewer")) render();
       } catch (e) {}
     }
 
@@ -1095,14 +1262,13 @@
         const r = await (await apiFetch("/api/photocounts")).json();
         const counts = r.counts || {};
         let changed = false;
-        state.trips.concat(state.wishes).forEach(o => {
+        state.trips.concat(state.wishes, state.wishlist).forEach(o => {
           const c = counts[o.id] || 0;
           if ((o.photoCount || 0) !== c) { o.photoCount = c; changed = true; }
         });
         if (changed) {
           persist();
-          const n = stack[stack.length - 1].name;
-          if (n === "home" || n === "trips" || n === "wishes") render();
+          if (PHOTO_PAGES.has(stack[stack.length - 1].name) && !document.querySelector(".overlay, .viewer")) render();
         }
       } catch (e) {}
     }
@@ -1167,25 +1333,84 @@
     // =====================================================================
     //   НАВИГАЦИЯ
     // =====================================================================
+    // У каждой вкладки своя «стопка» экранов: корень вкладки + открытые внутри страницы
     let stack = [{ name: "home" }];
     let photoUrls = [];
-    let giftsUnlocked = false;
+    const PHOTO_PAGES = new Set(["home", "trips", "wishes", "wishlist"]);
 
-    function go(name, param) { lastCountFetch = 0; stack.push({ name, param }); render(); window.scrollTo(0, 0); }
-    function back() { if (stack.length > 1) { stack.pop(); render(); window.scrollTo(0, 0); } }
+    // Прокрутку запоминаем: «Назад» и возврат на вкладку ставят экран туда, где он был
+    const tabScroll = {};
+    function go(name, param) { lastCountFetch = 0; stack[stack.length - 1].y = window.scrollY; stack.push({ name, param }); render(); window.scrollTo(0, 0); }
+    function back() { if (stack.length > 1) { stack.pop(); render(); window.scrollTo(0, stack[stack.length - 1].y || 0); } }
     tg.BackButton.onClick(back);
 
+    function switchTab(name) {
+      if (stack.length === 1 && stack[0].name === name) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+      haptic();
+      lastCountFetch = 0;
+      if (stack.length === 1) tabScroll[stack[0].name] = window.scrollY;
+      else tabScroll[stack[0].name] = stack[0].y || 0;
+      stack = [{ name: name }];
+      render();
+      window.scrollTo(0, tabScroll[name] || 0);
+    }
+
+    // Нижняя панель: создаём один раз, дальше только двигаем подсветку
+    const tabbar = document.getElementById("tabbar");
+    const tabInd = tabbar.querySelector(".ind");
+    const tabBtns = {};
+    TABS.forEach(t => {
+      const b = h("button", { "aria-label": t.title, onclick: () => switchTab(t.name) }, ic(t.icon), h("span", { class: "t" }, t.title));
+      tabBtns[t.name] = b;
+      tabbar.append(b);
+    });
+    function placeInd(animate) {
+      const on = tabbar.querySelector("button.on");
+      if (!on) return;
+      if (!animate) tabInd.style.transition = "none";
+      // ширина кнопки меняется вместе с подписью, поэтому считаем конечный размер
+      const w = on.querySelector("svg").getBoundingClientRect().width + 30 + 8 + on.querySelector(".t").scrollWidth;
+      let left = 6;
+      for (const b of tabbar.querySelectorAll("button")) {
+        if (b === on) break;
+        left += b.querySelector("svg").getBoundingClientRect().width + 30 + 2;
+      }
+      tabInd.style.left = left + "px";
+      tabInd.style.width = w + "px";
+      if (!animate) { void tabInd.offsetWidth; tabInd.style.transition = ""; }
+    }
+    let tabPlaced = false;
+    function updateTabbar() {
+      const root = stack[0].name;
+      Object.keys(tabBtns).forEach(k => tabBtns[k].classList.toggle("on", k === root));
+      tabbar.classList.toggle("hidden", stack.length > 1);
+      placeInd(tabPlaced);
+      tabPlaced = true;
+    }
+    window.addEventListener("resize", () => placeInd(false));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => placeInd(false));
+
+    let lastPageKey = "";
     function render() {
       const app = document.getElementById("app");
+      // Держим высоту, пока экран пересобирается, иначе браузер сбрасывает прокрутку наверх
+      const y = window.scrollY;
+      app.style.minHeight = app.offsetHeight + "px";
       app.innerHTML = "";
-      app.style.animation = "none"; void app.offsetWidth; app.style.animation = "";
+      const top0 = stack[stack.length - 1];
+      const pageKey = stack.length + ":" + top0.name + ":" + (top0.param || "");
+      // Плавное появление — только при переходе на другой экран, не при каждом нажатии
+      if (pageKey !== lastPageKey) { app.style.animation = "none"; void app.offsetWidth; app.style.animation = ""; }
+      else app.style.animation = "none";
+      app.classList.toggle("still", pageKey === lastPageKey);
+      lastPageKey = pageKey;
       document.querySelectorAll(".fab").forEach(e => e.remove());
       photoUrls.forEach(u => URL.revokeObjectURL(u)); photoUrls = [];
       const cur = stack[stack.length - 1];
-      if (cur.name !== "gifts") giftsUnlocked = false;
 
       if (stack.length > 1) tg.BackButton.show(); else tg.BackButton.hide();
       syncChrome();
+      updateTabbar();
       // Вне Telegram своей кнопки «назад» нет, поэтому рисуем её сами
       if (stack.length > 1 && !tg.initData) {
         app.append(h("button", { class: "backlink", onclick: back }, ic("back"), "Назад"));
@@ -1193,12 +1418,17 @@
       }
 
       const pages = {
-        home: renderHome, dates: renderDates, trips: renderTrips, trip: renderTrip, prefs: renderPrefs,
-        reasons: renderReasons, coupons: renderCoupons, letters: renderLetters,
-        wishes: renderWishes, wish: renderWish, gifts: renderGifts
+        home: renderHome, us: renderUs, wishlist: renderWishlist, love: renderLove,
+        search: renderSearchPage, wl: renderWishItem,
+        dates: renderDates, trips: renderTrips, trip: renderTrip,
+        coupons: renderCoupons, letters: renderLetters,
+        wishes: renderWishes, wish: renderWish,
+        questions: renderQuestions, moods: renderMoods
       };
       (pages[cur.name] || renderHome)(app, cur.param);
-      if (cur.name === "home" || cur.name === "trips" || cur.name === "wishes") refreshPhotoCounts();
+      app.style.minHeight = "";
+      window.scrollTo(0, y);
+      if (PHOTO_PAGES.has(cur.name)) refreshPhotoCounts();
     }
 
     // Лёгкие всплывающие значки: зелёные сердечки и стаканчики с матчей
@@ -1233,7 +1463,7 @@
     // =====================================================================
     function showWelcome() {
       const w = h("div", { class: "welcome" },
-        h("h1", {}, WELCOME_TITLE),
+        h("h1", {}, "Привет, " + (role === "isa" && REMOTE ? HIM : HER) + "!"),
         h("p", {}, WELCOME_TEXT),
         h("button", { class: "btn", onclick: () => {
           try { localStorage.setItem("welcomed_v1", "1"); } catch (e) {}
@@ -1274,29 +1504,304 @@
       }
       app.append(h("div", { class: "together" },
         h("div", { class: "lbl" }, "Мы вместе"),
+        h("div", { class: "next" }, n === 0 ? "Сегодня годовщина" : "до годовщины " + n + " дн"),
         h("div", { class: "bignum" }, numEl, h("span", { class: "unit" }, plural(total, ["день", "дня", "дней"]))),
-        parts.length ? h("div", { class: "ymd" }, parts.join(" · ")) : null,
-        h("div", { class: "next" }, n === 0 ? "Сегодня наша годовщина" : "До годовщины: " + n + " " + plural(n, ["день", "дня", "дней"]))));
+        parts.length ? h("div", { class: "ymd" }, parts.join(" · ")) : null));
+      paintHero();
     }
 
-    function homeCard(key, meta, i, sage) {
-      const s = SECTIONS[key];
-      return h("button", { class: "tile" + (sage ? " sage" : ""), style: delay(i), onclick: () => {
-        haptic();
-        if (key === "isa" || key === "makosh") go("prefs", key);
-        else go(key);
-      } },
-        iconBox(s.icon),
-        h("div", { class: "name" }, s.title),
-        h("div", { class: "meta" }, meta));
+    // =====================================================================
+    //   СЕГОДНЯ: ВОПРОС ДНЯ, «СКУЧАЮ», НАСТРОЕНИЕ, «ПОМНИШЬ?»
+    // =====================================================================
+    // Кто я: "isa" или "makosh" (второй человек). Вне Telegram считаем, что это Иса
+    function myKey() { return REMOTE ? (role === "isa" || role === "makosh" ? role : "") : (role === "makosh" ? "makosh" : "isa"); }
+    function otherKey(k) { return k === "isa" ? "makosh" : "isa"; }
+    function whoName(k) { return k === "isa" ? HIM : HER; }
+    function nameOf(k, c) { return (NAMES[k] || NAMES.isa)[c || "nom"]; }
+    function gv(k, m, f) { return k === "isa" ? m : f; }
+    function isoOf(dt) { return dt.getFullYear() + "-" + pad2(dt.getMonth() + 1) + "-" + pad2(dt.getDate()); }
+
+    // «поехал(а)» → «поехал» для Исы и «поехала» для неё
+    function adaptQ(q, k) { return q.replace(/([А-Яа-яЁё]+)\(([а-яё]+)\)/g, (_, w, s) => k === "makosh" ? w + s : w); }
+    function dayIndex(iso) { return Math.round((parseISO(iso) - parseISO(START)) / 86400000); }
+    function questionFor(iso) { const n = QUESTIONS.length; return QUESTIONS[((dayIndex(iso) % n) + n) % n]; }
+
+    const findAns  = (iso, k) => state.answers.find(a => a.id === "qa_" + iso + "_" + k);
+    const findMood = (iso, k) => state.moods.find(a => a.id === "md_" + iso + "_" + k);
+    const findMiss = (iso, k) => state.misses.find(a => a.id === "ms_" + iso + "_" + k);
+    const moodOf = k => MOODS.find(m => m.k === k);
+
+    function renderToday(app) {
+      const me = myKey();
+      if (!me) return;
+      const other = otherKey(me), iso = todayISO();
+      app.append(h("div", { class: "section-title" }, "Сегодня"));
+      const wrap = h("div", { class: "today" });
+      wrap.append(questionCard(iso, me, other));
+      wrap.append(missButton(iso, me, other));
+      wrap.append(moodCard(iso, me, other));
+      const rem = rememberCard(iso);
+      if (rem) wrap.append(rem);
+      app.append(wrap);
     }
 
+    // ----- Вопрос дня -----
+    function qaBlock(iso, me, other) {
+      const mine = findAns(iso, me), theirs = findAns(iso, other);
+      const box = h("div", {});
+      if (mine) box.append(h("div", { class: "ans" }, h("div", { class: "who" }, "Твой ответ"), h("div", { class: "txt" }, mine.text)));
+      if (theirs && mine) {
+        box.append(h("div", { class: "ans" }, h("div", { class: "who" }, whoName(other)), h("div", { class: "txt" }, theirs.text)));
+      } else if (theirs) {
+        box.append(h("div", { class: "ans locked" }, ic("lock"), whoName(other) + " уже " + gv(other, "ответил", "ответила") + ". Ответь, чтобы увидеть"));
+      } else {
+        box.append(h("div", { class: "ans wait" }, whoName(other) + " ещё не " + gv(other, "ответил", "ответила")));
+      }
+      return box;
+    }
+
+    function answerForm(iso, me) {
+      const cur = findAns(iso, me);
+      openForm({
+        title: iso === todayISO() ? "Вопрос дня" : "Вопрос за " + formatDate(iso),
+        fields: [{ key: "text", label: adaptQ(questionFor(iso), me), type: "textarea", placeholder: "Твой ответ", required: true }],
+        values: cur ? { text: cur.text } : {},
+        onSave: v => {
+          if (cur) cur.text = v.text;
+          else state.answers.push({ id: "qa_" + iso + "_" + me, date: iso, who: me, text: v.text });
+          save();
+        }
+      });
+    }
+
+    function questionCard(iso, me, other) {
+      const mine = findAns(iso, me);
+      const card = h("div", { class: "tcard" },
+        h("div", { class: "lbl" }, "Вопрос дня", h("button", { class: "more", onclick: () => { haptic(); go("questions"); } }, "Все ответы")),
+        h("div", { class: "qtext" }, adaptQ(questionFor(iso), me)));
+      if (!mine) card.append(h("button", { class: "btn wide", onclick: () => { haptic(); answerForm(iso, me); } }, "Ответить"));
+      card.append(qaBlock(iso, me, other));
+      if (mine) card.append(h("button", { class: "linkbtn", style: "padding:10px 0 0;text-align:left;width:auto", onclick: () => answerForm(iso, me) }, "Изменить ответ"));
+      return card;
+    }
+
+    // ----- Скучаю -----
+    function missText(iso, me, other) {
+      const mine = findMiss(iso, me), theirs = findMiss(iso, other);
+      const t = theirs && theirs.n
+        ? whoName(other) + " " + gv(other, "скучал", "скучала") + " сегодня: " + theirs.n + " " + plural(theirs.n, ["раз", "раза", "раз"])
+        : "Нажми, и " + gv(other, "ему", "ей") + " придёт сердечко";
+      return t + (mine && mine.n ? " · ты: " + mine.n : "");
+    }
+
+    function missButton(iso, me, other) {
+      const heart = ic("heart");
+      heart.setAttribute("fill", "currentColor");
+      const t2 = h("div", { class: "t2" }, missText(iso, me, other));
+      const b = h("button", { class: "miss", onclick: () => {
+        haptic("medium");
+        burst(b, 14);
+        b.classList.remove("beat"); void b.offsetWidth; b.classList.add("beat");
+        let m = findMiss(iso, me);
+        if (!m) { m = { id: "ms_" + iso + "_" + me, date: iso, who: me, n: 0 }; state.misses.push(m); }
+        m.n++;
+        save();
+        t2.textContent = missText(iso, me, other);
+        if (REMOTE) {
+          apiFetch("/api/miss", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ n: m.n }) }).catch(() => {});
+        }
+        toast("💗 Отправлено", 1300);
+      } }, h("div", { class: "heart" }, heart), h("div", {}, h("div", { class: "t1" }, "Скучаю"), t2));
+      return b;
+    }
+
+    // ----- Настроение -----
+    function setMood(iso, me, k, note) {
+      let m = findMood(iso, me);
+      if (!m) { m = { id: "md_" + iso + "_" + me, date: iso, who: me, mood: k, note: "" }; state.moods.push(m); }
+      if (k) m.mood = k;
+      if (note !== undefined) m.note = note;
+      save();
+    }
+
+    function moodCard(iso, me, other) {
+      const mine = findMood(iso, me), theirs = findMood(iso, other);
+      const card = h("div", { class: "tcard" },
+        h("div", { class: "lbl" }, "Как ты сегодня?", h("button", { class: "more", onclick: () => { haptic(); moodMonth = null; go("moods"); } }, "Календарь")));
+      const row = h("div", { class: "moods" });
+      MOODS.forEach(m => row.append(h("button", { class: "mood" + (mine && mine.mood === m.k ? " sel" : ""), "aria-label": m.name, title: m.name,
+        onclick: () => { haptic(); setMood(iso, me, m.k); render(); } }, m.e)));
+      card.append(row);
+      if (mine) {
+        const mm = moodOf(mine.mood);
+        card.append(h("div", { class: "moodline" }, "У тебя: ", h("b", {}, mm ? mm.e + " " + mm.name : ""), mine.note ? " · «" + mine.note + "»" : ""));
+        card.append(h("button", { class: "linkbtn", style: "padding:6px 0 0;text-align:left;width:auto", onclick: () => openForm({
+          title: "Пара слов о дне",
+          fields: [{ key: "note", label: "Что сегодня было? Можно коротко", placeholder: "Например: устала, но день хороший" }],
+          values: { note: mine.note || "" },
+          onSave: v => setMood(iso, me, null, v.note)
+        }) }, mine.note ? "Изменить пару слов" : "Добавить пару слов"));
+      }
+      const tm = theirs && moodOf(theirs.mood);
+      card.append(h("div", { class: "moodline" }, "У " + nameOf(other, "gen") + ": ",
+        tm ? h("b", {}, tm.e + " " + tm.name) : "ещё не " + gv(other, "отметил", "отметила"),
+        tm && theirs.note ? " · «" + theirs.note + "»" : ""));
+      return card;
+    }
+
+    // ----- Помнишь? -----
+    // id воспоминаний начинается со времени создания (см. uid), из него узнаём дату
+    function idTime(id) { const t = parseInt(String(id).slice(0, 8), 36); return t > 1.6e12 && t < Date.now() + 864e5 ? t : 0; }
+    function shiftISO(iso, months) {
+      const [y, m, d] = iso.split("-").map(Number);
+      const dt = new Date(y, m - 1 + months, d);
+      return dt.getDate() === d ? isoOf(dt) : null;
+    }
+
+    function rememberCard(iso) {
+      const md = iso.slice(5), y = Number(iso.slice(0, 4));
+      const seed = Math.abs(dayIndex(iso));
+      const agoTitle = di => { const n = y - Number(di.slice(0, 4)); return (n === 1 ? "Год" : n + " " + plural(n, ["год", "года", "лет"])) + " назад, в этот день"; };
+      const exact = [];
+      state.trips.forEach(t => (t.memories || []).forEach(m => {
+        const ts = idTime(m.id);
+        if (!ts) return;
+        const di = isoOf(new Date(ts));
+        if (di.slice(5) === md && di < iso) exact.push({ title: agoTitle(di), text: m.text, sub: t.title, go: ["trip", t.id] });
+      }));
+      state.dates.forEach(x => {
+        if (x.date && x.repeat !== "yearly" && x.date.slice(5) === md && x.date < iso)
+          exact.push({ title: agoTitle(x.date), text: x.title + (x.note ? "\n" + x.note : ""), sub: "Важные даты", go: ["dates"] });
+      });
+      [[-12, "Год назад"], [-1, "Месяц назад"]].forEach(([k, label]) => {
+        const di = shiftISO(iso, k);
+        if (!di) return;
+        const a = findAns(di, "isa"), b = findAns(di, "makosh");
+        if (a && b) exact.push({ title: label + " вы отвечали", text: questionFor(di), sub: HIM + ": " + a.text.slice(0, 80) + "\n" + HER + ": " + b.text.slice(0, 80), go: ["questions"] });
+      });
+
+      let pick = exact.length ? exact[seed % exact.length] : null;
+      if (!pick) {
+        const pool = [];
+        state.trips.forEach(t => {
+          (t.memories || []).forEach(m => pool.push({ title: "Помнишь?", text: m.text, sub: t.title, go: ["trip", t.id] }));
+          if (t.photoCount) pool.push({ title: "Помнишь?", sub: t.title + (t.place ? " · " + t.place : ""), photo: t.id, go: ["trip", t.id] });
+        });
+        state.wishes.forEach(w => { if (w.photoCount) pool.push({ title: "Помнишь?", sub: w.text, photo: w.id, go: ["wish", w.id] }); });
+        if (pool.length) pick = pool[seed % pool.length];
+      }
+      if (!pick) return null;
+
+      const card = h("div", { class: "tcard remember", style: "cursor:pointer", onclick: () => { haptic(); go(pick.go[0], pick.go[1]); } },
+        h("div", { class: "lbl" }, pick.title));
+      if (pick.photo) {
+        const box = h("div", { class: "photo-big" });
+        card.append(box);
+        photoApi.list(pick.photo).then(list => {
+          if (!list.length) { box.remove(); return null; }
+          return photoApi.url(list[seed % list.length].id, "full");
+        }).then(u => {
+          if (!u) return;
+          if (!box.isConnected) { URL.revokeObjectURL(u); return; }
+          photoUrls.push(u);
+          box.append(h("img", { src: u, alt: "" }));
+        }).catch(() => box.remove());
+      }
+      if (pick.text) card.append(h("div", { class: "rtext" }, pick.text));
+      if (pick.sub) card.append(h("div", { class: "rsub", style: "white-space:pre-wrap" }, pick.sub));
+      return card;
+    }
+
+    // ----- Страница: все вопросы и ответы -----
+    function renderQuestions(app) {
+      const me = myKey() || "isa", other = otherKey(me), today = todayISO();
+      app.append(h("h2", { class: "page-title" }, "Вопрос дня"));
+      app.append(h("div", { class: "sub" }, "Каждый день новый вопрос. Ответ " + nameOf(other, "gen") + " откроется, когда ответишь сам" + gv(me, "", "а") + "."));
+      const dates = [...new Set(state.answers.map(a => a.date))].filter(d => d <= today).sort().reverse();
+      if (!dates.includes(today)) dates.unshift(today);
+      dates.forEach((di, i) => {
+        const card = h("div", { class: "tcard", style: delay(Math.min(i, 8)) + ";margin-bottom:12px" },
+          h("div", { class: "lbl" }, di === today ? "Сегодня" : formatDate(di)),
+          h("div", { class: "qtext", style: "font-size:17px;margin:8px 0 8px" }, adaptQ(questionFor(di), me)));
+        if (!findAns(di, me)) card.append(h("button", { class: "btn small", style: "margin-bottom:4px", onclick: () => { haptic(); answerForm(di, me); } }, "Ответить"));
+        card.append(qaBlock(di, me, other));
+        app.append(card);
+      });
+    }
+
+    // ----- Страница: календарь настроений -----
+    let moodMonth = null;
+    const MONTHS = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+
+    function renderMoods(app) {
+      const now = new Date();
+      if (!moodMonth) moodMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+      const me = myKey() || "isa", other = otherKey(me), today = todayISO();
+      const y = moodMonth.getFullYear(), mo = moodMonth.getMonth();
+      const isCurrent = y === now.getFullYear() && mo === now.getMonth();
+
+      app.append(h("h2", { class: "page-title" }, "Настроение"));
+      app.append(h("div", { class: "sub" }, "Нажми на день, чтобы прочитать, что было."));
+
+      const shift = k => { haptic(); moodMonth = new Date(y, mo + k, 1); render(); };
+      const prev = h("button", { "aria-label": "Предыдущий месяц", onclick: () => shift(-1) }, ic("back"));
+      const next = h("button", { "aria-label": "Следующий месяц", onclick: () => shift(1) }, ic("chevron"));
+      if (isCurrent) next.style.visibility = "hidden";
+      app.append(h("div", { class: "monthbar" }, prev, h("div", { class: "m" }, MONTHS[mo] + " " + y), next));
+
+      const cal = h("div", { class: "cal" });
+      ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].forEach(w => cal.append(h("div", { class: "wd" }, w)));
+      const lead = (new Date(y, mo, 1).getDay() + 6) % 7;
+      for (let i = 0; i < lead; i++) cal.append(h("div", { class: "day blank" }));
+      const days = new Date(y, mo + 1, 0).getDate();
+      const count = {};
+      for (let d = 1; d <= days; d++) {
+        const di = y + "-" + pad2(mo + 1) + "-" + pad2(d);
+        const a = findMood(di, me), b = findMood(di, other);
+        const ea = a && moodOf(a.mood), eb = b && moodOf(b.mood);
+        if (ea) count[ea.k] = (count[ea.k] || 0) + 1;
+        const cell = h("button", { class: "day" + (di === today ? " today" : "") },
+          h("div", { class: "n" }, String(d)),
+          h("div", { class: "e" }, ea ? ea.e : "·"),
+          h("div", { class: "e" }, eb ? eb.e : "·"));
+        if (a || b) cell.onclick = () => {
+          haptic();
+          const line = (k, r) => { const m = r && moodOf(r.mood); return whoName(k) + ": " + (m ? m.e + " " + m.name + (r.note ? "\n«" + r.note + "»" : "") : "не отмечено"); };
+          openReader(formatDate(di), "", line(me, a) + "\n\n" + line(other, b));
+        };
+        cal.append(cell);
+      }
+      app.append(cal);
+      app.append(h("div", { class: "cal-legend" }, h("span", {}, "сверху — ты"), h("span", {}, "снизу — " + whoName(other))));
+
+      const top = Object.keys(count).sort((p, q) => count[q] - count[p])[0];
+      if (top) {
+        const m = moodOf(top);
+        app.append(h("div", { class: "card", style: "cursor:default" },
+          h("div", { class: "ico", style: "font-size:24px" }, m.e),
+          h("div", { class: "body" }, h("div", { class: "name" }, "Чаще всего у тебя: " + m.name),
+            h("div", { class: "meta" }, count[top] + " " + plural(count[top], ["день", "дня", "дней"]) + " за месяц"))));
+      }
+    }
+
+    // Строка-ссылка в списке: иконка, название, подпись, стрелка
+    function navRow(icon, name, meta, onclick, icoCls) {
+      return h("div", { class: "card", onclick: () => { haptic(); onclick(); } },
+        iconBox(icon, "sm" + (icoCls ? " " + icoCls : "")),
+        h("div", { class: "body" }, h("div", { class: "name" }, name), meta ? h("div", { class: "meta" }, meta) : null),
+        arrow());
+    }
+
+    // =====================================================================
+    //   ПОИСК
+    // =====================================================================
     let homeQuery = "";
 
     function searchItems(raw) {
       const q = raw.trim().toLowerCase();
       if (!q) return [];
       const has = (...v) => v.some(x => x && String(x).toLowerCase().includes(q));
+      const me = myKey() || "isa";
       const out = [];
       state.dates.forEach(d => { if (has(d.title, d.note, d.date)) out.push({ icon: "calendar", name: d.title, meta: "Важные даты", to: ["dates"] }); });
       state.trips.forEach(t => {
@@ -1304,50 +1809,55 @@
         const mem = (t.memories || []).some(m => has(m.text));
         if (own || mem) out.push({ icon: "suitcase", name: t.title, meta: "Поездки" + (!own && mem ? " · в воспоминаниях" : ""), to: ["trip", t.id] });
       });
-      ["isa", "makosh"].forEach(k => (state.prefs[k] || []).forEach(p => { if (has(p.text)) out.push({ icon: "user", name: p.text, meta: SECTIONS[k].title, to: ["prefs", k] }); }));
       state.wishes.forEach(w => { if (has(w.text, w.note)) out.push({ icon: "compass", name: w.text, meta: "Хотим вместе", to: ["wish", w.id] }); });
-      REASONS.concat(state.reasons.map(r => r.text)).forEach(t => { if (has(t)) out.push({ icon: "heart", name: t, meta: "Почему я тебя люблю", to: ["reasons"] }); });
+      state.wishlist.forEach(g => { if (has(g.text, g.note, g.price)) out.push({ icon: "gift", name: g.text, meta: "Вишлист · хочет " + nameOf(g.who), to: ["wl", g.id] }); });
+      reasonsFor(me).forEach(t => { if (has(t)) out.push({ icon: "heart", name: t, meta: reasonsTitle(me), to: ["love"] }); });
       COUPONS.concat(state.coupons).forEach(c => { if (has(c.title)) out.push({ icon: "ticket", name: c.title, meta: "Купоны любви", to: ["coupons"] }); });
       state.letters.forEach(l => { if (has(l.title)) out.push({ icon: "mail", name: l.title, meta: "Письма в будущее", to: ["letters"] }); });
       return out.slice(0, 30);
     }
 
-    function renderSearch(app) {
-      const input = h("input", { type: "search", placeholder: "Поиск по дневнику", autocomplete: "off", enterkeyhint: "search" });
+    function renderSearchPage(app) {
+      app.append(h("h2", { class: "page-title", style: "margin-bottom:14px" }, "Поиск"));
+      const input = h("input", { type: "search", placeholder: "Даты, поездки, желания…", autocomplete: "off", enterkeyhint: "search" });
       input.value = homeQuery;
       const clear = h("button", { class: "clear", "aria-label": "Очистить", onclick: () => { input.value = ""; input.dispatchEvent(new Event("input")); input.focus(); } }, "×");
       const box = h("div", { class: "search" + (homeQuery ? " has" : "") }, ic("search"), input, clear);
-      const results = h("div", { id: "sres" });
-      const body = h("div", { id: "homebody" });
+      const results = h("div", {});
       const draw = () => {
         homeQuery = input.value;
         box.classList.toggle("has", !!homeQuery);
         results.innerHTML = "";
         const q = homeQuery.trim();
-        body.style.display = q ? "none" : "";
-        if (!q) return;
+        if (!q) { results.append(h("div", { class: "empty" }, "Начни писать — найду по всему дневнику")); return; }
         const found = searchItems(q);
         if (!found.length) { results.append(h("div", { class: "empty" }, "Ничего не найдено")); return; }
-        found.forEach((r, i) => results.append(h("div", { class: "card", style: delay(Math.min(i, 8)), onclick: () => { haptic(); go(r.to[0], r.to[1]); } },
-          iconBox(r.icon, "sm"),
-          h("div", { class: "body" }, h("div", { class: "name" }, r.name), h("div", { class: "meta" }, r.meta)),
-          arrow())));
+        const g = h("div", { class: "group" });
+        found.forEach(r => g.append(navRow(r.icon, r.name, r.meta, () => {
+          if (r.to[0] === "love") { stack = [{ name: "love" }]; render(); window.scrollTo(0, 0); }
+          else go(r.to[0], r.to[1]);
+        })));
+        results.append(g);
       };
       input.addEventListener("input", draw);
-      app.append(box, results, body);
+      app.append(box, results);
       draw();
-      return body;
+      setTimeout(() => { try { input.focus(); } catch (e) {} }, 60);
     }
 
+    // =====================================================================
+    //   ВКЛАДКА «ГЛАВНАЯ»
+    // =====================================================================
     function renderHome(app) {
+      const me = myKey();
       const actions = h("div", { class: "topactions" });
-      if (SYNC_ON) { actions.append(h("button", { id: "syncdot", class: "sync", onclick: onSyncClick })); }
+      if (SYNC_ON) actions.append(h("button", { id: "syncdot", class: "sync", onclick: onSyncClick }));
+      actions.append(h("button", { class: "iconbtn", "aria-label": "Поиск", onclick: () => { haptic(); go("search"); } }, ic("search")));
       if (canEditBg()) actions.append(h("button", { class: "iconbtn", "aria-label": "Оформление", onclick: () => { haptic(); openBgSheet(); } }, ic("sliders")));
-      app.append(h("div", { class: "topbar" }, actions));
+      app.append(h("div", { class: "topbar" },
+        h("div", { class: "hello" }, "Привет", h("b", {}, me ? nameOf(me) : "")),
+        actions));
       updateSyncEl();
-
-      app.append(h("h1", { class: "lead" }, "Это приложение создано для нашего удобства и заботы друг о друге ❤️"));
-      app = renderSearch(app);
 
       // Иса: пока второй человек не подключён, показываем приглашение
       if (SYNC_ON && role === "isa" && partnerLinked === false) {
@@ -1369,30 +1879,42 @@
       }
 
       renderTogether(app);
+      renderToday(app);
+    }
+
+    // =====================================================================
+    //   ВКЛАДКА «МЫ»
+    // =====================================================================
+    function renderUs(app) {
+      app.append(h("h1", { class: "tab-title" }, "Мы"));
+
+      // Ближайшие даты прямо сверху
+      const soon = state.dates.map(d => ({ d: d, n: daysUntil(d) })).filter(x => x.n !== null && x.n >= 0)
+        .sort((a, b) => a.n - b.n).slice(0, 2);
+      if (soon.length) {
+        app.append(h("div", { class: "section-title", style: "margin-top:0" }, "Скоро"));
+        const g = h("div", { class: "group" });
+        soon.forEach(x => g.append(h("div", { class: "card", onclick: () => { haptic(); go("dates"); } },
+          h("div", { class: "body" }, h("div", { class: "name" }, x.d.title), h("div", { class: "meta" }, formatDate(x.d.date).slice(0, 5))),
+          h("span", { class: "badge", style: "margin:0" }, daysLabel(x.n)))));
+        app.append(g);
+      }
 
       const filledTrips = state.trips.filter(t => t.place || t.when || t.notes || t.memories.length || t.photoCount).length;
-      const usedCoupons = COUPONS.concat(state.coupons).filter(c => state.couponUsed[c.id]).length;
-      const totalCoupons = COUPONS.length + state.coupons.length;
       const doneWishes = state.wishes.filter(w => w.done).length;
+      app.append(h("div", { class: "section-title" }, "Наш дневник"));
+      const g1 = h("div", { class: "group" });
+      g1.append(navRow("calendar", "Важные даты", "Записей: " + state.dates.length, () => go("dates")));
+      g1.append(navRow("suitcase", "Наши поездки", "Заполнено: " + filledTrips + " из " + state.trips.length, () => go("trips")));
+      g1.append(navRow("compass", "Хотим вместе", "Сделано: " + doneWishes + " из " + state.wishes.length, () => go("wishes")));
+      app.append(g1);
 
-      const tiles = h("div", { class: "tiles" });
-      const list = [
-        ["dates", "Записей: " + state.dates.length],
-        ["trips", "Заполнено: " + filledTrips + " из " + state.trips.length],
-        ["isa", "Записей: " + state.prefs.isa.length],
-        ["makosh", "Записей: " + state.prefs.makosh.length],
-        ["wishes", "Сделано: " + doneWishes + " из " + state.wishes.length],
-        ["gifts", "Закрыто PIN-кодом"]
-      ];
-      list.forEach((x, n) => tiles.append(homeCard(x[0], x[1], n, n % 4 === 0 || n % 4 === 3)));
-      app.append(tiles);
-
-      app.append(h("div", { class: "section-title" }, "Маленькие сюрпризы"));
-      const small = h("div", { class: "tiles three" });
-      small.append(homeCard("reasons", "Причин: " + (REASONS.length + state.reasons.length), 6));
-      small.append(homeCard("coupons", "Использовано: " + usedCoupons + " из " + totalCoupons, 7));
-      small.append(homeCard("letters", "Писем: " + state.letters.length, 8));
-      app.append(small);
+      const me = myKey() || "isa";
+      app.append(h("div", { class: "section-title" }, "Каждый день"));
+      const g2 = h("div", { class: "group" });
+      g2.append(navRow("chat", "Вопрос дня", "Ответов: " + state.answers.filter(a => a.who === me).length, () => go("questions")));
+      g2.append(navRow("smile", "Календарь настроений", "Как проходят наши дни", () => { moodMonth = null; go("moods"); }));
+      app.append(g2);
     }
 
     // =====================================================================
@@ -1451,7 +1973,7 @@
     // =====================================================================
     //   ФОТО-БЛОК (для поездок и желаний)
     // =====================================================================
-    function photoBlock(owner, app, title) {
+    function photoBlock(owner, app, title, readOnly) {
       app.append(h("div", { class: "section-title" }, "Фотографии"));
 
       const fileInput = h("input", { type: "file", accept: "image/*", multiple: "multiple", style: "display:none" });
@@ -1474,7 +1996,7 @@
         fillGallery();
       };
 
-      app.append(h("div", { class: "row" }, h("button", { class: "btn", onclick: () => fileInput.click() }, "Добавить фото"), fileInput));
+      if (!readOnly) app.append(h("div", { class: "row" }, h("button", { class: "btn ghost", onclick: () => fileInput.click() }, "Добавить фото"), fileInput));
       app.append(gallery);
 
       async function fillGallery() {
@@ -1493,13 +2015,13 @@
         list.forEach((p, idx) => {
           const img = h("img", { alt: "" });
           photoApi.url(p.id, "thumb").then(u => { photoUrls.push(u); img.src = u; }).catch(() => {});
-          gallery.append(h("div", { class: "photo", onclick: () => openViewer(list, idx, owner, fillGallery) }, img));
+          gallery.append(h("div", { class: "photo", onclick: () => openViewer(list, idx, owner, fillGallery, readOnly) }, img));
         });
       }
       fillGallery();
     }
 
-    function openViewer(list, startIdx, owner, onChange) {
+    function openViewer(list, startIdx, owner, onChange, readOnly) {
       let idx = startIdx;
       let currentUrl = null;
       let armed = false;
@@ -1511,7 +2033,7 @@
       const next = h("button", { class: "btn ghost" }, "›");
       const del = h("button", { class: "btn danger", style: "flex:2" }, "Удалить");
       const closeBtn = h("button", { class: "btn ghost", style: "flex:2" }, "Закрыть");
-      const viewer = h("div", { class: "viewer" }, counter, stage, h("div", { class: "bar" }, prev, closeBtn, del, next));
+      const viewer = h("div", { class: "viewer" }, counter, stage, h("div", { class: "bar" }, prev, closeBtn, readOnly ? null : del, next));
 
       function show() {
         const my = ++token;
@@ -1635,122 +2157,96 @@
     }
 
     // =====================================================================
-    //   ПРЕДПОЧТЕНИЯ
+    //   ВКЛАДКА «ЛЮБОВЬ»: причины, купоны, письма
     // =====================================================================
-    const prefFilter = { our: "all", isa: "all", makosh: "all" };
+    // Причины видит только тот, кому их написали. У Малики ещё встроенные причины от Исы.
+    function reasonsFor(me) {
+      const other = otherKey(me);
+      const base = me === "makosh" ? REASONS.slice() : [];
+      return base.concat(state.reasons.filter(r => (r.who || "isa") === other).map(r => r.text));
+    }
+    function reasonsTitle(me) { return "Почему " + nameOf(otherKey(me)) + " любит тебя"; }
 
-    const PREF_FIELDS = [
-      { key: "text", label: "Предпочтение", type: "textarea", placeholder: "Например: кофе без сахара", required: true },
-      { key: "level", label: "Важность", type: "level" }
-    ];
+    // Показываем по одной в случайном порядке, без повторов, пока не покажем все
+    let reasonQueue = [], curReason = null, reasonsKey = "";
+    function nextReason(list) {
+      const key = (myKey() || "isa") + ":" + list.length;
+      if (key !== reasonsKey) { reasonsKey = key; reasonQueue = []; }
+      if (!reasonQueue.length) {
+        reasonQueue = list.map((_, i) => i);
+        for (let i = reasonQueue.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [reasonQueue[i], reasonQueue[j]] = [reasonQueue[j], reasonQueue[i]]; }
+        if (curReason && reasonQueue.length > 1 && reasonQueue[0] === curReason.i) reasonQueue.push(reasonQueue.shift());
+      }
+      const i = reasonQueue.shift();
+      return { i: i, text: list[i] };
+    }
 
-    function renderPrefs(app, key) {
-      const s = SECTIONS[key];
-      app.append(h("h2", { class: "page-title" }, s.title));
-
-      const legend = h("div", { class: "legend" });
-      Object.keys(LEVELS).forEach(k => {
-        legend.append(h("div", {}, h("div", { class: "dot " + k }), LEVELS[k].name + ": " + LEVELS[k].hint));
-      });
-      app.append(legend);
-
-      const chips = h("div", { class: "chips" });
-      [["all", "Все"], ["red", "Важно"], ["yellow", "Желательно"], ["green", "Можно без"]].forEach(([val, name]) => {
-        chips.append(h("button", {
-          class: "chip" + (prefFilter[key] === val ? " active" : ""),
-          onclick: () => { prefFilter[key] = val; render(); }
-        }, name));
-      });
-      app.append(chips);
-
-      let list = state.prefs[key].slice();
-      if (prefFilter[key] !== "all") list = list.filter(p => p.level === prefFilter[key]);
-      list.sort((a, b) => LEVEL_ORDER[a.level] - LEVEL_ORDER[b.level]);
-
-      if (!list.length) app.append(h("div", { class: "empty" }, "Здесь пока ничего нет"));
-
-      list.forEach((p, i) => {
-        app.append(h("div", { class: "card", style: delay(Math.min(i, 8)), onclick: () => {
-          openForm({
-            title: "Изменить предпочтение", fields: PREF_FIELDS, values: p,
-            onSave: v => { p.text = v.text; p.level = v.level; save(); },
-            onDelete: () => { state.prefs[key] = state.prefs[key].filter(x => x.id !== p.id); save(); }
-          });
-        } },
-          h("div", { class: "dot " + p.level }),
-          h("div", { class: "body" }, h("div", { style: "line-height:1.45;white-space:pre-wrap;word-break:break-word" }, p.text))));
-      });
-
-      addFab("Добавить предпочтение", () => {
-        openForm({
-          title: "Новое предпочтение", fields: PREF_FIELDS,
-          onSave: v => { state.prefs[key].push({ id: uid(), text: v.text, level: v.level }); save(); }
-        });
+    function writeReason(me) {
+      const other = otherKey(me);
+      openForm({
+        title: "Почему ты любишь " + nameOf(other, "acc"),
+        fields: [{ key: "text", label: "Причину увидит только " + nameOf(other) + ", у тебя её не будет", type: "textarea",
+          placeholder: "Например: твой смех, который заражает всех", required: true }],
+        saveText: "Отправить",
+        onSave: v => { state.reasons.push({ id: uid(), who: me, text: v.text }); save(); },
+        afterSave: () => toast("💗 Отправлено " + nameOf(other, "dat"), 2200)
       });
     }
 
-    // =====================================================================
-    //   ПОЧЕМУ Я ТЕБЯ ЛЮБЛЮ
-    // =====================================================================
-    let lastReason = -1;
-    let showAllReasons = false;
-    const REASON_FIELDS = [
-      { key: "text", label: "Причина", type: "textarea", placeholder: "Например: Твой смех, который заражает всех", required: true }
-    ];
+    function renderLove(app) {
+      const me = myKey() || "isa", other = otherKey(me);
+      const list = reasonsFor(me);
+      app.append(h("h1", { class: "tab-title" }, "Любовь"));
 
-    function allReasons() {
-      return REASONS.map((t, i) => ({ id: "r" + i, text: t, custom: false }))
-        .concat(state.reasons.map(r => ({ id: r.id, text: r.text, custom: true })));
-    }
-
-    function renderReasons(app) {
-      app.append(h("h2", { class: "page-title" }, SECTIONS.reasons.title));
-      app.append(h("div", { class: "sub" }, "Нажми на кнопку, чтобы увидеть случайную причину"));
-
-      const all = allReasons();
       const num = h("div", { class: "reason-num" }, "");
-      const txt = h("div", { class: "reason-text" }, "Здесь появится причина");
+      const txt = h("div", { class: "reason-text" }, "");
       const card = h("div", { class: "reason-card" }, num, txt);
-      const btn = h("button", { class: "btn wide" }, "Показать причину");
-      btn.onclick = () => {
-        if (!all.length) return;
-        let i;
-        do { i = Math.floor(Math.random() * all.length); } while (all.length > 1 && i === lastReason);
-        lastReason = i;
-        num.textContent = "Причина № " + (i + 1);
-        txt.textContent = all[i].text;
-        card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop");
-        burst(card, 14);
-        haptic("medium");
+      const show = r => {
+        num.textContent = "Причина № " + (r.i + 1) + " из " + list.length;
+        txt.textContent = r.text;
+        card.classList.remove("idle");
       };
-      app.append(card, btn);
-
-      app.append(h("button", { class: "linkbtn", style: "margin-top:10px", onclick: () => { showAllReasons = !showAllReasons; render(); } },
-        showAllReasons ? "Скрыть список" : "Показать все причины (" + all.length + ")"));
-
-      if (showAllReasons) {
-        all.forEach((r, i) => {
-          app.append(h("div", { class: "card", style: delay(Math.min(i, 8)), onclick: () => {
-            if (!r.custom) { toast("Эту причину можно изменить только в коде", 2000); return; }
-            const item = state.reasons.find(x => x.id === r.id);
-            openForm({
-              title: "Изменить причину", fields: REASON_FIELDS, values: item,
-              onSave: v => { item.text = v.text; save(); },
-              onDelete: () => { state.reasons = state.reasons.filter(x => x.id !== r.id); save(); }
-            });
-          } },
-            h("div", { class: "ico sm", style: "font-weight:700;font-size:14px" }, String(i + 1)),
-            h("div", { class: "body" }, h("div", { style: "line-height:1.45" }, r.text)),
-            r.custom ? h("div", { class: "arrow" }, ic("pencil")) : null));
-        });
+      if (curReason && list[curReason.i] === curReason.text) show(curReason);
+      else {
+        curReason = null;
+        card.classList.add("idle");
+        txt.textContent = list.length
+          ? "Нажми на кнопку — и узнаешь, за что " + nameOf(other) + " любит тебя"
+          : nameOf(other) + " пока не " + gv(other, "написал", "написала") + " ни одной причины. Они появятся здесь";
       }
 
-      addFab("Добавить причину", () => {
-        openForm({
-          title: "Новая причина", fields: REASON_FIELDS,
-          onSave: v => { state.reasons.push({ id: uid(), text: v.text }); save(); }
-        });
-      });
+      const hero = h("div", { class: "love-hero" },
+        h("div", { class: "lbl" }, "Только для тебя"),
+        h("h2", {}, reasonsTitle(me)),
+        card);
+      if (list.length) {
+        const btn = h("button", { class: "btn accent wide" }, curReason ? "Ещё причину" : "Показать причину");
+        btn.onclick = () => {
+          curReason = nextReason(list);
+          show(curReason);
+          btn.textContent = "Ещё причину";
+          card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop");
+          burst(card, 14);
+          haptic("medium");
+        };
+        hero.append(btn);
+      }
+      hero.append(h("button", { class: "btn line wide", style: "margin-top:8px", onclick: () => { haptic(); writeReason(me); } },
+        "Написать, почему ты любишь " + nameOf(other, "acc")));
+      if (list.length) hero.append(h("div", { class: "count" }, "Причин для тебя: " + list.length));
+      app.append(hero);
+
+      const allCoupons = COUPONS.length + state.coupons.length;
+      const usedCoupons = COUPONS.concat(state.coupons).filter(c => state.couponUsed[c.id]).length;
+      const today = todayISO();
+      const openLetters = state.letters.filter(l => l.openDate <= today).length;
+      app.append(h("div", { class: "section-title" }, "Сюрпризы"));
+      const g = h("div", { class: "group" });
+      g.append(navRow("ticket", "Купоны любви", "Использовано: " + usedCoupons + " из " + allCoupons, () => go("coupons")));
+      g.append(navRow("mail", "Письма в будущее", state.letters.length
+        ? "Писем: " + state.letters.length + (openLetters ? " · открыто: " + openLetters : "")
+        : "Напиши письмо, которое откроется в нужный день", () => go("letters")));
+      app.append(g);
     }
 
     // =====================================================================
@@ -1818,7 +2314,7 @@
     // =====================================================================
     const LETTER_FIELDS = [
       { key: "title", label: "Заголовок", placeholder: "Например: Открой в нашу годовщину", required: true },
-      { key: "from", label: "От кого", type: "select", options: [["isa", "От Исы"], ["her", "От " + HER]] },
+      { key: "from", label: "От кого", type: "select", options: [["isa", "От Исы"], ["her", "От " + NAMES.makosh.gen]] },
       { key: "openDate", label: "Откроется", type: "date", required: true },
       { key: "text", label: "Текст письма", type: "textarea", placeholder: "Напиши, что хочешь сказать", required: true }
     ];
@@ -1873,7 +2369,7 @@
 
       addFab("Написать письмо", () => {
         openForm({
-          title: "Новое письмо", fields: LETTER_FIELDS,
+          title: "Новое письмо", fields: LETTER_FIELDS, values: { from: myKey() === "makosh" ? "her" : "isa" },
           onSave: v => { state.letters.push({ id: uid(), title: v.title, from: v.from, openDate: v.openDate, text: v.text }); save(); }
         });
       });
@@ -1947,123 +2443,108 @@
     }
 
     // =====================================================================
-    //   ИДЕИ ПОДАРКОВ (с PIN-кодом)
+    //   ВКЛАДКА «ВИШЛИСТ»: что хочет Иса и что хочет Малика
     // =====================================================================
-    const PIN_KEY = "gifts_pin_v1";
-    let pinDraft = null;
-    let giftFilter = "all";
-
-    function hashPin(p) {
-      let x = 5381; const s = "isa-makosh:" + p;
-      for (let i = 0; i < s.length; i++) x = ((x << 5) + x + s.charCodeAt(i)) >>> 0;
-      return String(x);
-    }
-
-    function pinPad(app, title, sub, onComplete) {
-      let val = "";
-      const dots = h("div", { class: "pin-dots" }, [0, 1, 2, 3].map(() => h("span", {})));
-      const upd = () => dots.querySelectorAll("span").forEach((s, i) => s.classList.toggle("on", i < val.length));
-      function press(d) {
-        if (val.length >= 4) return;
-        val += d; haptic(); upd();
-        if (val.length === 4) {
-          const v = val;
-          setTimeout(() => {
-            const ok = onComplete(v);
-            if (ok === false) {
-              val = ""; upd();
-              dots.classList.add("shake"); haptic("heavy");
-              setTimeout(() => dots.classList.remove("shake"), 450);
-            }
-          }, 140);
-        }
-      }
-      const keypad = h("div", { class: "keypad" });
-      ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫"].forEach(k => {
-        if (k === "") { keypad.append(h("button", { class: "key empty" }, "")); return; }
-        keypad.append(h("button", { class: "key", onclick: () => {
-          if (k === "⌫") { val = val.slice(0, -1); upd(); haptic(); } else press(k);
-        } }, k));
-      });
-      app.append(h("div", { class: "pin-wrap" },
-        h("div", { class: "lock" }, ic("lock")),
-        h("h2", { class: "page-title", style: "margin-top:10px" }, title),
-        h("div", { class: "sub", style: "margin-bottom:0" }, sub),
-        dots, keypad));
-    }
-
-    const GIFT_FIELDS = [
-      { key: "text", label: "Что хочется", placeholder: "Например: Тёплый плед", required: true },
-      { key: "for", label: "Для кого", type: "select", options: [["her", "Для " + HER], ["isa", "Для Исы"]] },
+    let wlSide = null, wlPrevSide = null; // чей список открыт: "isa" | "makosh"
+    const WL_FIELDS = [
+      { key: "text", label: "Что хочется", placeholder: "Например: тёплый плед", required: true },
+      { key: "price", label: "Сумма", placeholder: "Например: 350 000 сум" },
       { key: "note", label: "Заметка или ссылка", type: "textarea", placeholder: "Размер, цвет, где купить" }
     ];
 
-    function renderGifts(app) {
-      const pin = (() => { try { return localStorage.getItem(PIN_KEY); } catch (e) { return null; } })();
+    function firstThumb(owner, box) {
+      photoApi.list(owner).then(l => l.length ? photoApi.url(l[l.length - 1].id, "thumb") : null).then(u => {
+        if (!u) return;
+        if (!box.isConnected) { URL.revokeObjectURL(u); return; }
+        photoUrls.push(u);
+        box.innerHTML = "";
+        box.append(h("img", { src: u, alt: "" }));
+      }).catch(() => {});
+    }
 
-      if (!pin) {
-        const step2 = pinDraft !== null;
-        pinPad(app, step2 ? "Повтори PIN-код" : "Придумай PIN-код", step2 ? "Введи те же 4 цифры ещё раз" : "4 цифры, которые закроют этот раздел", v => {
-          if (!step2) { pinDraft = v; render(); return true; }
-          if (v === pinDraft) {
-            try { localStorage.setItem(PIN_KEY, hashPin(v)); } catch (e) {}
-            pinDraft = null; giftsUnlocked = true; haptic("medium"); render(); return true;
-          }
-          pinDraft = null; toast("PIN-коды не совпали, попробуй заново", 2200); render(); return true;
-        });
-        return;
-      }
-
-      if (!giftsUnlocked) {
-        pinPad(app, "Введи PIN-код", "Раздел «Идеи подарков» закрыт", v => {
-          if (hashPin(v) === pin) { giftsUnlocked = true; haptic("medium"); render(); return true; }
-          return false;
-        });
-        let armed = false;
-        const forgot = h("button", { class: "linkbtn", style: "margin-top:24px" }, "Забыл PIN-код");
-        forgot.onclick = () => {
-          if (!armed) { armed = true; forgot.textContent = "Сброс удалит все идеи подарков. Нажми ещё раз"; return; }
-          try { localStorage.removeItem(PIN_KEY); } catch (e) {}
-          state.gifts = []; save(); render();
-        };
-        app.append(forgot);
-        return;
-      }
-
-      app.append(h("h2", { class: "page-title" }, SECTIONS.gifts.title));
-      app.append(h("div", { class: "sub" }, "Записывай, что хочется получить или подарить"));
-
-      const chips = h("div", { class: "chips" });
-      [["all", "Все"], ["her", "Для " + HER], ["isa", "Для Исы"]].forEach(([val, name]) => {
-        chips.append(h("button", { class: "chip" + (giftFilter === val ? " active" : ""), onclick: () => { giftFilter = val; render(); } }, name));
+    function addWishItem(me) {
+      openForm({
+        title: "Хочу", fields: WL_FIELDS,
+        onSave: v => {
+          const id = "g" + uid();
+          state.wishlist.push({ id: id, who: me, text: v.text, price: v.price, note: v.note, photoCount: 0 });
+          save();
+          return id;
+        },
+        afterSave: id => { wlSide = me; go("wl", id); toast("Можно добавить фото", 1600); }
       });
-      app.append(chips);
+    }
 
-      const list = state.gifts.filter(g => giftFilter === "all" || g.for === giftFilter);
-      if (!list.length) app.append(h("div", { class: "empty" }, "Пока пусто"));
+    function renderWishlist(app) {
+      const me = myKey() || "isa", other = otherKey(me);
+      if (!wlSide) wlSide = other;
+      app.append(h("h1", { class: "tab-title" }, "Вишлист"));
 
-      list.forEach((g, i) => {
-        app.append(h("div", { class: "card", style: delay(Math.min(i, 8)), onclick: () => {
-          openForm({
-            title: "Изменить идею", fields: GIFT_FIELDS, values: g,
-            onSave: v => { Object.assign(g, { text: v.text, for: v.for, note: v.note }); save(); },
-            onDelete: () => { state.gifts = state.gifts.filter(x => x.id !== g.id); save(); }
-          });
-        } },
-          iconBox("gift", "sm"),
-          h("div", { class: "body" },
-            h("div", { class: "name" }, g.text),
-            h("div", { class: "meta" }, "Для " + (g.for === "isa" ? "Исы" : HER)),
-            g.note ? h("div", { class: "note" }, g.note) : null),
-          h("div", { class: "arrow" }, ic("pencil"))));
-      });
+      // Переключатель «Хочет Иса / Хочет Малика» с плавной подложкой
+      const sides = ["isa", "makosh"];
+      const knob = h("div", { class: "knob" });
+      const seg = h("div", { class: "seg" }, knob);
+      sides.forEach(k => seg.append(h("button", { class: k === wlSide ? "on" : "", onclick: () => {
+        if (wlSide === k) return;
+        haptic(); wlPrevSide = wlSide; wlSide = k; render();
+      } }, "Хочет " + nameOf(k) + (k === me ? " (я)" : ""))));
+      const pos = k => "left:calc(4px + " + sides.indexOf(k) + " * (50% - 4px));width:calc(50% - 4px)";
+      knob.style.cssText = pos(wlPrevSide || wlSide);
+      if (wlPrevSide && wlPrevSide !== wlSide) {
+        requestAnimationFrame(() => requestAnimationFrame(() => { knob.style.cssText = pos(wlSide); }));
+      }
+      wlPrevSide = null;
+      app.append(seg);
 
-      addFab("Добавить идею", () => {
+      const mine = wlSide === me;
+      const list = state.wishlist.filter(g => g.who === wlSide);
+      if (!list.length) {
+        app.append(h("div", { class: "empty" }, mine
+          ? "Твой вишлист пока пуст. Запиши, что хочется получить — с фото и суммой."
+          : nameOf(wlSide) + " пока ничего не " + gv(wlSide, "добавил", "добавила") + "."));
+      } else {
+        const g = h("div", { class: "group" });
+        list.forEach(it => {
+          const thumb = h("div", { class: "wl-thumb" }, ic("gift"));
+          if (it.photoCount) firstThumb(it.id, thumb);
+          g.append(h("div", { class: "card", onclick: () => { haptic(); go("wl", it.id); } },
+            thumb,
+            h("div", { class: "body" },
+              h("div", { class: "name" }, it.text),
+              it.price ? h("div", { class: "price" }, it.price) : null,
+              it.note ? h("div", { class: "meta", style: "white-space:nowrap;overflow:hidden;text-overflow:ellipsis" }, it.note) : null),
+            arrow()));
+        });
+        app.append(g);
+      }
+      if (mine) app.append(h("button", { class: "btn wide", style: "margin-top:8px", onclick: () => { haptic(); addWishItem(me); } }, "Добавить желание"));
+      else app.append(h("button", { class: "linkbtn", style: "margin-top:4px", onclick: () => { haptic(); wlPrevSide = wlSide; wlSide = me; render(); } }, "Открыть мой вишлист"));
+    }
+
+    function renderWishItem(app, id) {
+      const g = state.wishlist.find(x => x.id === id);
+      if (!g) { back(); return; }
+      const me = myKey() || "isa", mine = g.who === me;
+
+      app.append(h("div", { class: "sub", style: "margin:0 0 4px" }, "Вишлист · хочет " + nameOf(g.who)));
+      app.append(h("h2", { class: "page-title" }, g.text));
+      if (g.price) app.append(h("div", { class: "price", style: "font-size:22px;margin:6px 0 0" }, g.price));
+      if (g.note) app.append(h("div", { class: "note", style: "margin:12px 0 0;-webkit-user-select:text;user-select:text" }, g.note));
+      const link = g.note && (g.note.match(/https?:\/\/\S+/) || [])[0];
+
+      const row = h("div", { class: "row", style: "margin-top:16px" });
+      if (link) row.append(h("button", { class: "btn", onclick: () => openLink(link) }, "Открыть ссылку"));
+      if (mine) row.append(h("button", { class: "btn ghost", onclick: () => {
         openForm({
-          title: "Новая идея", fields: GIFT_FIELDS,
-          onSave: v => { state.gifts.push({ id: uid(), text: v.text, for: v.for, note: v.note }); save(); }
+          title: "Изменить", fields: WL_FIELDS, values: g,
+          onSave: v => { Object.assign(g, { text: v.text, price: v.price, note: v.note }); save(); },
+          onDelete: () => { state.wishlist = state.wishlist.filter(x => x.id !== g.id); save(); },
+          afterDelete: () => { stack.pop(); }
         });
-      });
+      } }, "Изменить"));
+      if (row.children.length) app.append(row);
+
+      photoBlock(g, app, "вишлист: " + g.text, !mine);
     }
 
     // =====================================================================
