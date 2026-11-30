@@ -179,6 +179,8 @@
     .wl-thumb { width: 56px; height: 56px; border-radius: 14px; flex: none; background: var(--sage); overflow: hidden; display: grid; place-items: center; color: var(--hint); }
     .wl-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .wl-thumb svg { width: 22px; height: 22px; }
+    .pick-prev { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+    .pick-prev:empty { display: none; }
     .price { font-weight: 700; color: var(--text); font-size: 14px; margin-top: 3px; }
     .wl-total { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 4px 12px; color: var(--hint); font-size: 13px; }
 
@@ -758,12 +760,30 @@
     function openForm(opts) {
       const values = Object.assign({}, opts.values || {});
       const inputs = {};
+      const fileFields = {};
       const body = h("div", {});
       body.append(h("h3", {}, opts.title));
 
       opts.fields.forEach(f => {
         body.append(h("label", {}, f.label));
-        if (f.type === "select") {
+        if (f.type === "photos") {
+          const files = [];
+          const prev = h("div", { class: "pick-prev" });
+          const inp = h("input", { type: "file", accept: "image/*", multiple: "multiple", style: "display:none" });
+          const btn = h("button", { type: "button", class: "btn ghost wide" }, f.button || "Выбрать фото из галереи");
+          inp.onchange = () => {
+            Array.from(inp.files || []).forEach(fl => {
+              files.push(fl);
+              prev.append(h("div", { class: "photo" }, h("img", { src: URL.createObjectURL(fl), alt: "" })));
+            });
+            inp.value = "";
+            btn.textContent = files.length ? "Добавить ещё (выбрано: " + files.length + ")" : (f.button || "Выбрать фото из галереи");
+            haptic();
+          };
+          btn.onclick = () => inp.click();
+          fileFields[f.key] = files;
+          body.append(btn, inp, prev);
+        } else if (f.type === "select") {
           const s = h("select", {}, f.options.map(o => h("option", { value: o[0] }, o[1])));
           s.value = values[f.key] || f.options[0][0];
           inputs[f.key] = s;
@@ -791,6 +811,7 @@
       actions.append(h("button", { class: "btn", onclick: () => {
         const out = Object.assign({}, values);
         for (const k in inputs) out[k] = inputs[k].value.trim();
+        for (const k in fileFields) out[k] = fileFields[k].slice();
         const missing = opts.fields.find(f => f.required && !out[f.key]);
         if (missing) { inputs[missing.key].focus(); haptic(); return; }
         const res = opts.onSave(out);
@@ -2462,16 +2483,32 @@
       }).catch(() => {});
     }
 
+    const WL_PHOTO = { key: "photos", label: "Фото подарка", type: "photos" };
+
+    // Загружаем выбранные в окне фото к пункту вишлиста
+    async function uploadWishPhotos(id, files) {
+      const g = state.wishlist.find(x => x.id === id);
+      if (!g || !files || !files.length) return;
+      const t = toast("Загружаю фото…");
+      let added = 0;
+      for (const f of files) { try { await photoApi.add(id, f); added++; } catch (e) {} }
+      t.remove();
+      if (added) { g.photoCount = (g.photoCount || 0) + added; persist(); photoApi.notify(added, "вишлист: " + g.text); }
+      if (added < files.length) toast("Не все фото удалось добавить", 2500);
+      else toast("Фото добавлено: " + added, 1500);
+      if (!document.querySelector(".overlay, .viewer")) render();
+    }
+
     function addWishItem(me) {
       openForm({
-        title: "Хочу", fields: WL_FIELDS,
+        title: "Хочу", fields: WL_FIELDS.concat([WL_PHOTO]),
         onSave: v => {
           const id = "g" + uid();
           state.wishlist.push({ id: id, who: me, text: v.text, price: v.price, note: v.note, photoCount: 0 });
           save();
-          return id;
+          return { id: id, files: v.photos };
         },
-        afterSave: id => { wlSide = me; go("wl", id); toast("Можно добавить фото", 1600); }
+        afterSave: r => { wlSide = me; go("wl", r.id); uploadWishPhotos(r.id, r.files); }
       });
     }
 
@@ -2536,8 +2573,9 @@
       if (link) row.append(h("button", { class: "btn", onclick: () => openLink(link) }, "Открыть ссылку"));
       if (mine) row.append(h("button", { class: "btn ghost", onclick: () => {
         openForm({
-          title: "Изменить", fields: WL_FIELDS, values: g,
-          onSave: v => { Object.assign(g, { text: v.text, price: v.price, note: v.note }); save(); },
+          title: "Изменить", fields: WL_FIELDS.concat([Object.assign({}, WL_PHOTO, { label: "Добавить фото", button: "Выбрать ещё фото" })]), values: g,
+          onSave: v => { Object.assign(g, { text: v.text, price: v.price, note: v.note }); save(); return v.photos; },
+          afterSave: files => uploadWishPhotos(g.id, files),
           onDelete: () => { state.wishlist = state.wishlist.filter(x => x.id !== g.id); save(); },
           afterDelete: () => { stack.pop(); }
         });
